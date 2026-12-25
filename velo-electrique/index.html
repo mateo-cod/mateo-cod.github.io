@@ -399,6 +399,9 @@ const atelier=()=>tex(canvas(544,256,(g,W,H)=>{g.fillStyle='#fbfbfb'; g.fillRect
   ecrit(g,'MECALOISIR',W/2,66,500,82,{style:'900',fill:'#1d2233'}); g.strokeStyle='#1d2233'; g.lineWidth=7; g.beginPath(); g.moveTo(30,192); g.quadraticCurveTo(230,118,520,124); g.stroke(); g.fillStyle='#1d2233'; g.beginPath(); g.ellipse(100,146,62,24,-.18,PI,2*PI); g.fill(); for(const x of [76,126]){g.beginPath(); g.arc(x,152,11,0,7); g.fill()}
   ecrit(g,'Tél : 09 67 17 23 01',360,190,300,44,{style:'700',fill:'#1d2233'})}));
 const carterLogo=()=>tex(canvas(900,264,(g,W,H)=>{ecrit(g,'Carratt',330,H*.55,560,150,{fill:'#fff',contour:GRIS,ep:.06}); lion(g,760,H*.5,230,230,1,GRIS,'#565b62')}));
+// orientation du guidon à la cote z, et pivot d'un groupe autour d'un point de la barre
+const biais=(grip,z)=>new T.Quaternion().setFromUnitVectors(V(0,0,Math.sign(z)),grip(z+Math.sign(z)).sub(grip(z-Math.sign(z))).normalize());
+const pivoter=(o,p,q)=>{o.quaternion.copy(q); o.position.copy(p).sub(p.clone().applyQuaternion(q))};
 function build(){
   if(bike){S.remove(bike); bike.traverse(m=>{m.geometry?.dispose(); if(m.material){m.material.map?.dispose(); m.material.dispose()}})} bike=new T.Group(); S.add(bike); parts={};
   const wb=+$('wb').value||1070, cs=+$('cs').value||450, st=+$('st').value||480, rad=(+$('od').value||700)/2;
@@ -460,10 +463,10 @@ function build(){
   // ---------- poste de pilotage ----------
   const po=part('cintre','Potence et guidon'), sh=onH(672), bar=sh.clone().add(V(42,48));
   rod(po,ht,sh,28,gloss()); for(let y=592;y<622;y+=9) rod(po,onH(y),onH(y+6),38,black()); tube(po,[sh,sh.clone().add(V(16,34)),bar],31,gloss()); rod(po,sh.clone().add(V(8,8,-20)),sh.clone().add(V(8,8,20)),26,alu());
-  const grip=z=>bar.clone().add(V(-92*Math.min(1,(Math.abs(z)/300)**2*1.2),34*Math.min(1,Math.abs(z)/220),z));
+  const grip=z=>{const a=Math.abs(z), t=Math.min(1,a/150); return bar.clone().add(V(a<150?-110.4*a*a/90000:-27.6-.368*(a-150),34*t*t*(3-2*t),z))};
   tube(po,[-305,-240,-160,-80,0,80,160,240,305].map(grip),23,gloss(),100);
-  for(const z of [-1,1]){const po=part('grip'+(z>0?'D':'G'),'Poignée et manette RevoShift '+(z>0?'droite':'gauche'),[0,0,z*320]); tube(po,[grip(z*215),grip(z*260),grip(z*318)],34,rubber()); rod(po,grip(z*190),grip(z*214),40,black()); rod(po,grip(z*196),grip(z*208),42,P(0x6f757c,{metalness:.6})); dManette(po,grip,z)}
-  for(const z of [-1,1]) plane(po,52,13,txt('ZOOM'),grip(z*112).add(V(0,14.5)),0).rotation.set(-PI/2,0,z>0?-PI/2:PI/2);
+  for(const z of [-1,1]){const po=part('grip'+(z>0?'D':'G'),'Poignée et manette RevoShift '+(z>0?'droite':'gauche'),[0,0,z*320]); tube(po,[grip(z*215),grip(z*260),grip(z*318)],34,rubber()); rod(po,grip(z*190),grip(z*214),40,black()); rod(po,grip(z*196),grip(z*208),42,P(0x6f757c,{metalness:.6})); {const sg=new T.Group(), o=grip(z*183), l=grip(z*200).distanceTo(o)/17; dManette(sg,k=>o.clone().add(V(0,0,(k-z*183)*l)),z); pivoter(sg,o,biais(grip,z*183)); po.add(sg)}}
+  for(const z of [-1,1]) plane(po,52,13,txt('ZOOM'),grip(z*112).add(V(0,12.2)),0).quaternion.copy(biais(grip,z*112)).multiply(new T.Quaternion().setFromEuler(new T.Euler(-PI/2,0,z>0?-PI/2:PI/2)));
     const bell=part('sonnette','Sonnette'); add(bell,new T.SphereGeometry(24,24,12,0,PI*2,0,PI/2),gloss(),grip(-148).add(V(-6,16))); rod(bell,grip(-148).add(V(-6,8)),grip(-148).add(V(-6,16.5)),20,gloss());
   const cp=part('compteur','Compteur d\'origine'); bx(cp,42,14,52,P(0xf1f2f2,{roughness:.2,clearcoat:1}),sh.clone().add(V(22,52)),.35,6); const sc=plane(cp,30,36,label('12.4','#122','#b9c9bd',128,160,46),sh.clone().add(V(19.4,59.4))); sc.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(Math.cos(.35),Math.sin(.35),0),V(-Math.sin(.35),Math.cos(.35),0)));
   for(const [z,end] of [[-1,K.frc.clone().add(V(0,56,40))],[1,K.rrc.clone().add(V(0,56,40))]]) tube(part('cables0','Câbles de frein et de vitesses'),[grip(z*185).add(V(30,0)),bar.clone().add(V(110,6,z*80)),ht.clone().add(V(48,-12,z*22)),z<0?end.clone().add(V(-28,90,-5)):ttH.clone().add(V(-60,-14,26)),z<0?end:ttS.clone().add(V(40,6,22)),...(z>0?[end]:[])],6.5,black());
@@ -535,12 +538,14 @@ function buildKit(q){
   // phare du kit
   if(OF){const p=crown.clone().add(V(66,24)), g=part('phare','Phare du kit',[240,120,0]); rod(g,p.clone().add(V(-22,0)),p.clone().add(V(24,0)),40,gloss(),66); rod(g,p.clone().add(V(24,0)),p.clone().add(V(28,0)),62,chrome()); ball(g,p.clone().add(V(24,0)),26,P(0xffffff,{emissive:0xfff2c0,emissiveIntensity:.5})); rod(g,crown,p,8,steel())}
   // leviers de frein avec coupure
-  const lever=(id,name,z,mat,kit)=>{const g=part(id,name,[140,90,z*.8]), p=grip(z*166); rod(g,grip(z*157),grip(z*175),36,mat); bx(g,30,22,18,mat,p.clone().add(V(17,0)),0,6); dLevier(g,p,z,kit?gloss():alu()); if(kit){bx(g,18,14,12,P(0x2a2d33),p.clone().add(V(16,-14)),0,3)} screw(id+'v',kit?'Vis de serrage du levier '+(z>0?'droit':'gauche'):'Vis de l\'ancien levier '+(z>0?'droit':'gauche'),p.clone().add(V(13,13)),[.7,.7,0],5,14)};
+  const lever=(id,name,z,mat,kit)=>{const g=part(id,name,[140,90,z*.8]), p=grip(z*166), q=biais(grip,z*166), sg=new T.Group(), l=V(0,0,z*9.6);
+    rod(sg,p.clone().sub(l),p.clone().add(l),36,mat); bx(sg,30,22,18,mat,p.clone().add(V(17,0)),0,6); dLevier(sg,p,z,kit?gloss():alu()); if(kit){bx(sg,18,14,12,P(0x2a2d33),p.clone().add(V(16,-14)),0,3)} pivoter(sg,p,q); g.add(sg);
+    screw(id+'v',kit?'Vis de serrage du levier '+(z>0?'droit':'gauche'):'Vis de l\'ancien levier '+(z>0?'droit':'gauche'),p.clone().add(V(13,13).applyQuaternion(q)),V(.7,.7,0).applyQuaternion(q).toArray(),5,14)};
   lever('oldD','Ancien levier droit',1,alu(),false); lever('oldG','Ancien levier gauche',-1,alu(),false); lever('levD','Levier droit à coupure',1,black(),true); lever('levG','Levier gauche à coupure',-1,black(),true);
   parts.oldDv.userData.ex.set(40,200,80); parts.oldGv.userData.ex.set(40,200,-80);
   // écran, gâchette
   const col=OF==2, sn=part('ecran',col?'Écran couleur M500':OF?'Écran KD21C':'Écran C500',[0,240,0]), zc=-80, gp=grip(zc), W=col?70:88, H=col?48:58;
-  const ck=add(sn,new T.TorusGeometry(13.5,3.2,10,36),gloss(),gp); const hb=new T.Group(); hb.position.copy(gp).add(V(2,30,0)); hb.rotation.z=.55; sn.add(hb);
+  const ck=add(sn,new T.TorusGeometry(13.5,3.2,10,36),gloss(),gp); ck.quaternion.copy(biais(grip,zc)); const hb=new T.Group(); hb.position.copy(gp).add(V(2,30,0)); hb.rotation.z=.55; sn.add(hb);
   bx(hb,H,20,W,gloss(),V(0,0,0),0,7); rod(sn,gp.clone().add(V(0,12,0)),gp.clone().add(V(2,24,0)),12,gloss());
   const ec=tex(canvas(440,290,g=>{g.fillStyle=col?'#0b0d10':'#b9cdbd';g.fillRect(0,0,440,290); g.fillStyle=col?'#fff':'#12231a'; g.textAlign='center'; g.font='bold 130px Arial'; g.fillText('18.4',215,170); g.font='bold 34px Arial'; g.fillText('km/h',375,170); g.fillText('AIDE 2',90,48); g.fillText('250 W',360,48); for(let i=0;i<5;i++){g.fillStyle=i<4?(col?'#7ddc3a':'#12231a'):'#7778'; g.fillRect(30+i*78,230,66,26)}}));
   const pm=add(hb,new T.PlaneGeometry(W-12,H-12),new T.MeshBasicMaterial({map:ec,toneMapped:false}),V(0,10.6,0)); pm.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)));
