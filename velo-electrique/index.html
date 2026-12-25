@@ -548,12 +548,53 @@ function buildKit(q){
   screw('vec','Vis du collier d\'écran',grip(-96).add(V(-17,0)),[-1,0,0],4,10);
   const th=part('gachette','Gâchette (aide à la marche)',[0,200,-160]), tp=grip(-148); rod(th,grip(-156),grip(-140),38,black()); bx(th,14,9,22,gloss(),tp.clone().add(V(-24,-6)),.3,3);
   // câbles
-  const hub=c.clone().setZ(front?-58:-92), ctrl=OF==0?along(132,31,33):OF==1?onS(285).add(V(58,4,30)):V(150,ry-40,58), near=ht.clone().add(V(34,14,30)), lb=bar.clone().add(V(16,4,-24));
-  const w=(id,name,pts)=>tube(part(id,name,[0,0,200]),pts,6.5,P(0x0d0e10,{roughness:.35}));
-  w('cM','Câble moteur',front?[hub,K.mm(230).setZ(-86),crown.clone().add(V(-24,26,-40)),dtH.clone().add(V(-10,-20,-30)),...(OF==2?[along(120,30,-30),onS(st-60).add(V(-10,0,-24))]:[along(230,10,-32)]),ctrl]:[hub,V(50,-42,-80),V(BB.x-150,BB.y-16,-60),V(BB.x-20,BB.y-34,-36),along(70,-30,-10),ctrl]);
-  w('cP','Câble du capteur',[BB.clone().add(V(18,40,-46)),BB.clone().add(V(6,82,-28)),...(OF==2?[onS(200).add(V(4,0,-24)),onS(st-60).add(V(-10,0,-20))]:[]),ctrl]);
-  w('cE','Câble écran, freins et gâchette',[ctrl,...(OF==2?[onS(st-30).add(V(20,26,24)),ht.clone().add(V(-90,8,28))]:[along(330,32,30),dtH.clone().add(V(-30,26,30))]),near,lb,gp.clone().add(V(16,-6,0))]);
-  const zt=part('colliers','Colliers nylon',[0,0,260]); for(const l of [68,525,600]){const t=add(zt,new T.TorusGeometry(29,2.2,8,40),black(),along(l)); t.quaternion.setFromUnitVectors(V(0,0,1),u)}
+  // ---------- câbles : un tronçon par étape, prises et colliers ----------
+  { const onH=y=>V(wb-48-y/Math.tan(70*Math.PI/180),y), hub=c.clone().setZ(front?-58:-92), sa=V(-Math.cos(72*Math.PI/180),Math.sin(72*Math.PI/180)), D=sa.clone().negate(), noir=()=>P(0x0d0e10,{roughness:.35});
+  const plus=(p,x,y,z=0)=>p.clone().add(V(x,y,z)), Q=onS(320).add(V(45,14)), X=V(1,0,0);
+  const PM=OF==0?along(135,12,38):OF==1?plus(Q,D.x*70,D.y*70,-20):V(165,ry-58,58), PP=OF==0?along(135,34,38):OF==1?plus(Q,D.x*70,D.y*70,0):V(165,ry-40,58), PE=OF==0?along(222,24,40):OF==1?plus(Q,D.x*70,D.y*70,20):V(165,ry-22,58);
+  const axM=OF==0?u.clone().negate():OF==1?D:X, axE=OF==0?u.clone():axM, fin=(p,ax,k)=>p.clone().addScaledVector(ax,k);
+  const cable=(id,name,pts)=>{const g=part(id,name,[0,0,200]); tube(g,pts,6.5,noir(),120); return g};
+  const corps=(g,p,ax,coul,d=14,len=22)=>{rod(g,p,fin(p,ax,len),d,noir()); rod(g,fin(p,ax,len*.2),fin(p,ax,len*.45),d+1.8,P(coul,{roughness:.4})); bx(g,7,3,1.5,P(0xffffff,{roughness:.6}),fin(p,ax,len*.72).add(V(0,0,d/2+.4)),Math.atan2(ax.y,ax.x))};
+  const PRISES=[['fM','Prise du moteur',PM,axM,0x1f9d4d],['fP','Prise du capteur',PP,axM,0xf2c200],['fE','Prise du faisceau',PE,axE,0x1e6fe0]];
+  const pr=part('prises','Prises du contrôleur');
+  if(OF==2) bx(pr,92,58,52,P(0x1c1e22,{roughness:.6}),V(119,ry-40,46),0,6);
+  for(const [id,name,p,ax,coul] of PRISES){ corps(pr,p,ax,coul,15,20); tube(pr,[fin(p,ax,-22),fin(p,ax,-10),p],5,noir(),20);
+    const f=part(id,name,[ax.x*80,ax.y*80,ax.z*80]); f.userData.near=300; corps(f,fin(p,ax,40),ax.clone().negate(),coul,15,20) }
+  // moteur
+  const b0=plus(hub,0,0);
+  if(!front){ const m1=V(112,-30,-74), m2=V(BB.x-14,BB.y-32,-30);
+    cable('cM1','Câble moteur : sortie de roue',[b0,V(16,-34,-96),V(55,-40,-84),m1]);
+    cable('cM2','Câble moteur : sous la base arrière',[m1,V(BB.x-130,BB.y+1,-53),V(BB.x-45,BB.y-24,-34),m2]);
+    cable('cM3','Câble moteur : jusqu\'au contrôleur',[m2,along(42,-31,-18),along(60,-30,2),along(72,-16,30),along(82,6,38),fin(PM,axM,40)]) }
+  else { const m1=K.mm(110).setZ(-88), m2=onH(490).add(V(-6,0,-31));
+    cable('cM1','Câble moteur : sortie de roue',[b0,plus(hub,8,-32,-18),plus(hub,-12,-20,-32),m1]);
+    cable('cM2','Câble moteur : le long de la fourche',[m1,K.mm(230).setZ(-90),K.mm(330).setZ(-93),plus(crown,-16,16,-82),plus(crown,-8,58,-48),m2]);
+    cable('cM3','Câble moteur : jusqu\'au contrôleur',OF==1?[m2,along(520,-28,-22),along(260,-28,-24),along(80,-20,-30),onS(100).add(V(24,0,-30)),fin(PM,axM,70),fin(PM,axM,40)]:[m2,along(520,-28,-22),along(260,-28,-24),along(90,-10,-30),onS(100).add(V(-8,0,-26)),onS(st-60).add(V(-14,0,-24)),fin(PM,axM,75),fin(PM,axM,40)]) }
+  // capteur
+  const s0=plus(BB,18,40,-46);
+  cable('cP1','Câble du capteur de pédalage',OF==0?[s0,plus(BB,26,54,-38),along(56,34,-14),along(66,37,18),along(80,35,36),fin(PP,axM,40)]
+    :OF==1?[s0,plus(BB,6,88,-32),onS(170).add(V(20,0,-26)),fin(PP,axM,70),fin(PP,axM,40)]
+    :[s0,plus(BB,0,86,-30),onS(200).add(V(8,0,-22)),onS(st-60).add(V(-10,0,-18)),fin(PP,axM,75),fin(PP,axM,40)]);
+  // avant du vélo : boîtier de raccordement, écran, leviers, gâchette
+  const J=plus(ht,52,24,0), bo=part('boite','Raccord du faisceau avant'); bx(bo,18,18,40,gloss(),J,0,4);
+  const branche=(id,name,pts,z,coul)=>{const bout=plus(J,0,26,z), g=cable(id,name,[...pts,bout]); corps(g,plus(J,0,8,z),V(0,1,0),coul,10,18); g.userData.near=520};
+  const zg=-96, ge=grip(zg);
+  branche('cD','Câble de l\'écran',[plus(ge,12,26,0),plus(ge,36,22,34),plus(bar,32,8,-46),plus(J,8,42,-18)],-14,0x1f9d4d);
+  branche('cLD','Câble du levier droit',[plus(grip(172),26,-4),plus(grip(138),46,-16),plus(bar,50,-14,62),plus(J,14,36,20)],12,0xc4121a);
+  branche('cLG','Câble du levier gauche',[plus(grip(-172),26,-4),plus(grip(-138),46,-16),plus(bar,52,-26,-62),plus(J,18,32,-6)],3,0xc4121a);
+  if(OF!=1) branche('cTh','Câble de la gâchette',[plus(grip(-148),-22,-14),plus(grip(-118),0,-34),plus(bar,26,-38,-56),plus(J,4,40,-12)],-5,0xeeeeee);
+  const h1=plus(J,0,-10,0), h2=onH(568).add(V(20,0,24)), h3=onH(500).add(V(16,0,26));
+  cable('cE1','Faisceau avant : descendre le cadre',OF==0?[h1,h2,h3,along(560,-28,14),along(330,-27,18),along(292,2,36),fin(PE,axE,40)]
+    :OF==1?[h1,h2,h3,along(520,-28,20),along(260,-28,24),along(80,-18,30),onS(100).add(V(22,0,28)),fin(PE,axE,70),fin(PE,axE,40)]
+    :[h1,h2,h3,along(520,-28,20),along(260,-28,26),along(90,-8,30),onS(100).add(V(-6,0,26)),onS(st-60).add(V(-12,0,24)),fin(PE,axE,75),fin(PE,axE,40)]);
+  // colliers
+  const lien=(g,p,dir,r)=>{const t=add(g,new T.TorusGeometry(r,2.2,8,44),black(),p); t.quaternion.setFromUnitVectors(V(0,0,1),dir.clone().normalize()); const tete=p.clone().add(V(-dir.y,dir.x,0).normalize().multiplyScalar(-r)); bx(g,7,7,5,black(),tete,Math.atan2(dir.y,dir.x),1)};
+  const c0=part('col0',front?'Colliers sur la fourche':'Colliers sur la base arrière',[0,0,-160]); c0.userData.near=420;
+  if(front) for(const k of [125,265]) lien(c0,K.mm(k).setZ(-72),K.U,23);
+  else {const p1=V(120,-14,-67), p2=V(BB.x-130,BB.y+14,-48); for(const k of [.12,.85]) lien(c0,p1.clone().lerp(p2,k).add(V(0,-8,-3)),p2.clone().sub(p1),18)}
+  const zt=part('colliers','Colliers sur le tube incliné',[0,0,260]); for(const l of [50,525,600]) lien(zt,along(l,-3),u,32);
+  const c3=part('col3','Colliers à la colonne de direction',[180,0,0]); c3.userData.near=420; {const d=onH(585).sub(onH(430)); for(const y of [520,562]) lien(c3,onH(y),d,33)}
+  }
   // visserie d'origine
   for(const [id,nm,z] of [['vpbD','Vis du porte-bagages droite',94],['vpbG','Vis du porte-bagages gauche',-94]]) screw(id,nm,V(-10,34,z),[0,0,Math.sign(z)],5,16);
   screw('vpbH1','Vis haute du porte-bagages droite',onS(st-55).setZ(24),[0,0,1],5,14); screw('vpbH2','Vis haute du porte-bagages gauche',onS(st-55).setZ(-24),[0,0,-1],5,14);
@@ -632,26 +673,43 @@ function steps(){
   s('ecran','Pose l\'écran à gauche de la potence, lisible depuis la selle.','Les mains','Guidon à fond : rien ne tape le cadre.',{add:['ecran']});
   s('vec','Serre son collier, sans l\'écraser.','Allen 3 mm','',{add:['vec']});
   if(OF!=1) s('gachette','Facultatif : pose la gâchette côté gauche. La fiche la limite à 6 km/h (aide à la marche).','Allen 3 mm','Si elle dépasse 6 km/h, débranche-la et retire-la.',{add:['gachette']});
-  g('Câbles');
-  s('cM','Suis le cadre de la sortie d\'axe au contrôleur, avec une boucle vers le bas à la sortie pour que l\'eau ne remonte pas. '+(fr?'Laisse du mou pour la suspension et le guidon.':''),'Les mains','Connecteur : flèches alignées, enfoncé à fond.',{add:['cM']});
-  s('cP','Branche le câble du capteur.','Les mains','Il ne passe pas près des plateaux.',{add:['cP']});
-  s('cE','Branche écran, deux leviers et gâchette sur le faisceau.','Les mains','Couleurs et flèches qui correspondent.',{add:['cE']});
-  s('colliers','Attache les câbles, puis tourne le guidon des deux côtés'+(fr?' et comprime la fourche':'')+'.','Colliers, pince coupante','Aucun câble tendu ni pincé.',{add:['colliers']});
+  g('Câbles : repérer');
+  s('prises','Batterie toujours débranchée. Repère les trois prises qui sortent du contrôleur, '+(OF==0?'au pied du support, sur le tube incliné':OF==1?'sous la sacoche, sur le tube de selle':'sur le boîtier à l\'avant du porte-bagages (sa place exacte peut changer selon le kit)')+'. Sur le dessin, chaque câble a sa bague de couleur pour le suivre. Sur ton kit, les couleurs peuvent être différentes.','Les mains','Deux prises vont ensemble si elles ont la même couleur et le même nombre de broches.',{add:['prises','boite']});
+  g('Câble du moteur');
+  s('cM1','Le câble sort du bout de l\'axe, côté gauche. Fais-lui faire une petite boucle vers le bas avant de le remonter : l\'eau de pluie goutte au lieu d\'entrer dans le moteur.','Les mains','La roue tourne sans toucher le câble.',{add:['cM1']});
+  s('cM2',fr?'Monte-le derrière le fourreau gauche de la fourche, puis passe devant le cadre. Laisse une boucle souple sous la direction, pour la suspension et le guidon.':'Fais-le suivre sous la base arrière gauche, jusque sous le pédalier. Il ne doit jamais passer côté chaîne ni près des rayons.','Les mains','Le câble suit le tube, sans pendre.',{add:['cM2']});
+  s('col0','Attache le câble avec deux colliers. Serre juste assez pour qu\'il ne bouge pas, puis coupe ce qui dépasse à ras.','Colliers nylon, pince coupante','Le câble n\'est pas écrasé.',{add:['col0']});
+  s('cM3',(OF==0?'Passe sous le pédalier et remonte à droite du tube incliné, jusqu\'à la prise du contrôleur.':OF==1?'Descends sous le tube incliné, puis remonte le long du tube de selle jusqu\'à la sacoche.':'Descends sous le tube incliné, puis remonte le long du tube de selle jusqu\'au porte-bagages.')+' Ne branche pas encore.','Les mains','Il reste un peu de mou avant la prise.',{add:['cM3']});
+  s('fM','Mets les deux flèches l\'une en face de l\'autre, puis pousse tout droit jusqu\'au bout. Ne tourne jamais la prise : les broches se tordent.','Les mains','On ne voit plus les broches et les flèches se touchent presque.',{add:['fM']});
+  g('Câble du capteur');
+  s('cP1','Fais partir le câble du capteur vers le haut, loin de la manivelle et des plateaux, jusqu\'au contrôleur.','Les mains','En tournant les pédales à l\'envers, rien ne le touche.',{add:['cP1']});
+  s('fP','Flèches face à face, pousse tout droit.','Les mains','La prise est enfoncée à fond.',{add:['fP']});
+  g('Câbles du guidon');
+  s('cD','Fais descendre le câble de l\'écran le long de la potence et branche-le sur le raccord avant.','Les mains','Même couleur des deux côtés, flèches alignées.',{add:['cD']});
+  s('cLD','Branche le câble du levier droit sur le raccord. C\'est lui qui coupe le moteur quand on freine.','Les mains','Le câble suit la gaine de frein sans la serrer.',{add:['cLD']});
+  s('cLG','Même chose pour le levier gauche.','Les mains','Les deux leviers sont branchés.',{add:['cLG']});
+  if(OF!=1) s('cTh','Si tu as posé la gâchette, branche son câble. Sinon, laisse le capuchon sur sa prise.','Les mains','Aucune prise inutilisée ne reste nue.',{add:['cTh']});
+  s('cE1','Descends le gros câble du raccord devant la colonne de direction, puis sous le tube incliné, jusqu\'au contrôleur.','Les mains','Le guidon tourne à fond sans tirer dessus.',{add:['cE1']});
+  s('fE','Branche-le sur sa prise : flèches face à face, pousse tout droit.','Les mains','La prise est enfoncée à fond.',{add:['fE']});
+  g('Câbles : attacher et vérifier');
+  s('col3','Deux colliers à la colonne de direction. Ne serre pas les câbles de frein avec : ils doivent coulisser.','Colliers nylon, pince coupante','Les freins reviennent bien quand tu lâches les leviers.',{add:['col3']});
+  s('colliers','Attache les câbles sous le tube incliné, un collier en bas et deux en haut. Coupe à ras pour ne pas te griffer.','Colliers nylon, pince coupante','Aucun câble ne pend près de la roue ou de la chaîne.',{add:['colliers']});
+  s(null,'Tourne le guidon à fond à gauche, puis à fond à droite'+(fr?', et enfonce la fourche':'')+'. Pédale à l\'envers à la main.','Aucun','Aucun câble tendu, pincé ou frotté. Sinon, coupe le collier et redonne du mou.',{titre:'Essai du guidon'});
   g('Essai');
   s('batterie',OF<2?'Glisse la batterie sur son support et verrouille-la à clé.':'Glisse la batterie dans le porte-bagages et verrouille-la.','Clé de batterie','Elle ne bouge pas.',{add:['batterie']});
   s(null,(fr?'Roue avant':'Roue arrière')+' levée : allume, pédale, le moteur aide. Freine : il coupe. Arrête de pédaler : il s\'arrête. Puis essai lent, resserrage après 50 km, et contrôle chez un vélociste.','Aucun','Coupure à 25 km/h. Aucun jeu dans les écrous d\'axe.');
-  {let sec; for(const x of L) x.g?sec=x.g:x.sec=sec} ST=L.filter(x=>!x.g); ST.forEach(x=>x.n=x.p?parts[x.p].userData.name:(x===ST[0]?'Préparation':'Essai final'));
+  {let sec; for(const x of L) x.g?sec=x.g:x.sec=sec} ST=L.filter(x=>!x.g); ST.forEach(x=>x.n=x.titre?x.titre:x.p?parts[x.p].userData.name:(x===ST[0]?'Préparation':'Essai final'));
   $('list').innerHTML=''; let i=0; for(const x of L){if(x.g){const b=document.createElement('b'); b.textContent=x.g; $('list').append(b)} else {const d=document.createElement('button'), k=i++; d.textContent=`${k+1}. ${x.n}`; d.onclick=()=>go(k); $('list').append(d)}}
 }
 // pièces présentes sur le vélo d'origine
-const KIT=['moteur','bras','serre','vbr','eD','eG','pas','vps','capteur','rail','batterie','ctrl','pb2','phare','levD','levG','levDv','levGv','ecran','vec','gachette','cM','cP','cE','colliers','vph'];
+const KIT=['moteur','bras','serre','vbr','eD','eG','pas','vps','capteur','rail','batterie','ctrl','pb2','phare','levD','levG','levDv','levGv','ecran','vec','gachette','prises','boite','fM','fP','fE','cM1','cM2','cM3','cP1','cD','cLD','cLG','cTh','cE1','col0','col3','colliers','vph'];
 function baseSet(){const o=new Set(Object.keys(parts).filter(k=>!KIT.includes(k))); return o}
 function presentAt(n){const set=baseSet(); for(let i=0;i<n;i++){const x=ST[i]; (x.add||[]).forEach(k=>set.add(k)); (x.rm||[]).forEach(k=>set.delete(k))} return set}
 
 let cur=0, mode='all', sel=null, t0=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, one={}, val={}, done={};
 try{done=JSON.parse(localStorage.getItem('carratt-fait')||'{}')}catch(e){}
-const FOLLOW={eD:'moteur',eG:'moteur',levDv:'levD',levGv:'levG',vec:'ecran',vph:'phare',vbr:'serre',vps:'pas'};
-const CABLES=['cM','cP','cE'], helper=new T.Group(); S.add(helper);
+const FOLLOW={boite:'prises',cM2:'cM1',cM3:'cM1',fM:'cM1',fP:'cP1',fE:'cE1',cLD:'cD',cLG:'cD',cTh:'cD',col0:'colliers',col3:'colliers',eD:'moteur',eG:'moteur',levDv:'levD',levGv:'levG',vec:'ecran',vph:'phare',vbr:'serre',vps:'pas'};
+const CABLES=['cM1','cM2','cM3','cP1','cD','cLD','cLG','cTh','cE1'], helper=new T.Group(); S.add(helper);
 const ghostMat=new T.MeshBasicMaterial({color:0x1f6fe0,transparent:true,opacity:.17,depthWrite:false});
 function visibleSet(){ if(mode=='orig') return baseSet(); if(mode=='all') return presentAt(ST.length); const s=presentAt(cur), x=ST[cur]; if(x.p) s.add(x.p); (x.with||[]).forEach(k=>s.add(k)); if(x.p=='rl') s.add('moteur'); return s}
 // place une pièce à la fraction k de son trajet ; une vis tourne en avançant
@@ -663,7 +721,7 @@ function reveal(g,f){g.traverse(m=>{if(m.isMesh&&m.geometry.index) m.geometry.se
 const kitVal=id=>(mode!='orig'&&KIT.includes(id))?(val[id]||0):0;
 function baseOf(id){let f=FOLLOW[id]; if(!f||!parts[f]) return null; const k=kitVal(f); return k?parts[f].userData.ex.clone().multiplyScalar(k):null}
 function layout(){const x=ST[cur], act=mode=='guide'?[x.p,...(x.with||[])]:[];
-  for(const [id,g] of Object.entries(parts)){ if(act.includes(id)) continue; const k=kitVal(id); if(CABLES.includes(id)){place(g,k)} else place(g,k,baseOf(id)); reveal(g,1)}}
+  for(const [id,g] of Object.entries(parts)){ if(act.includes(id)) continue; const k=kitVal(id); place(g,k,baseOf(id)); reveal(g,1)}}
 function highlight(){const x=ST[cur]; for(const [id,g] of Object.entries(parts)){const hot=(mode=='guide'&&x.p==id)||sel==id; g.traverse(m=>{if(m.material?.emissive){if(m.material.userData.e===undefined){m.material.userData.e=m.material.emissive.getHex(); m.material.userData.ei=m.material.emissiveIntensity} m.material.emissive.setHex(hot?0x0a5be0:m.material.userData.e); m.material.emissiveIntensity=hot?.6:m.material.userData.ei}})}}
 const isOut=x=>x.out??!!x.rm?.includes(x.p);
 function clearHelper(){helper.traverse(m=>{if(m.material!==ghostMat&&m.userData.own){m.geometry.dispose(); m.material.dispose()}}); helper.clear()}
@@ -708,12 +766,12 @@ function chips(){const c=$('chips'); c.innerHTML=''; for(const id of KIT){ if(!p
 function toggle(id){ if(mode!='all'){mode='all'; view()} one[id]=one[id]?0:1; sel=one[id]?id:null; const b=$('chips').querySelector(`[data-id="${id}"]`); b?.setAttribute('aria-pressed',!!one[id]); apply()}
 function frame(dir,target,dist){O.target.copy(target); C.position.copy(target).addScaledVector(dir.normalize(),dist)}
 function view(v='34'){const t=V(K.wb/2,190), d=Math.max(1.12,1.55/C.aspect)*2500; frame(v=='side'?V(0,.05,1):v=='left'?V(0,.05,-1):V(.55,.28,1),t,d)}
-function VIEW(id){ if(/^(old|lev)[DG]/.test(id)) return [-1,.85,id[3]=='D'?.45:-.45]; if(/^grip/.test(id)) return [-1,.9,id[4]=='D'?.35:-.35];
+function VIEW(id){ const W={prises:OF==2?[.55,.35,1]:[.75,.6,1], fM:OF==2?[.3,.4,1]:[.75,.6,1], fP:OF==2?[.3,.4,1]:[.75,.6,1], fE:OF==2?[.3,.4,1]:[.75,.6,1], cM1:[.25,.15,-1], cM2:OF?[.6,.2,-1]:[.15,.1,-1], cM3:OF?[.2,.2,-1]:[.2,.15,1], col0:OF?[.6,.2,-1]:[.1,.15,-1], cP1:[.2,.3,-1], cD:[-1,.55,-.5], cLD:[1,.5,.7], cLG:[1,.5,-.7], cTh:[-1,.5,-.8], cE1:[.6,.25,1], col3:[1,.2,.7], colliers:[.5,-.05,1]}; if(W[id]) return W[id]; if(/^(old|lev)[DG]/.test(id)) return [-1,.85,id[3]=='D'?.45:-.45]; if(/^grip/.test(id)) return [-1,.9,id[4]=='D'?.35:-.35];
   return {ecran:[-1,.8,-.3], vec:[-1,.3,-.5], gachette:[-1,.8,-.35], rail:[-.5,.75,1], vr1:[-.5,.75,1], vr2:[-.5,.75,1], cE:[.1,.25,-1], capteur:[.15,.25,-1]}[id]}
 function go(i){cur=Math.max(0,Math.min(ST.length-1,i)); mode='guide'; sel=null; one={}; $('ex').value=0; t0=performance.now(); apply(); chips();
   const x=ST[cur], g=parts[x.p]; if(!g){view(); return}
   const b=new T.Box3(); const q=g.quaternion.clone(), p0=g.position.clone(); g.quaternion.identity(); g.position.set(0,0,0); g.updateMatrixWorld(true); b.setFromObject(g); g.quaternion.copy(q); g.position.copy(p0);
-  const c=b.getCenter(V(0,0)), size=b.getSize(V(0,0)).length(), side=c.z<-15?-1:1; frame(V(...(VIEW(x.p)||[.42,.36,side])),c,Math.max(g.userData.sc?340:640,Math.min(2600,size*2.4)));
+  const c=b.getCenter(V(0,0)), size=b.getSize(V(0,0)).length(), side=c.z<-15?-1:1; frame(V(...(VIEW(x.p)||[.42,.36,side])),c,Math.max(g.userData.sc?340:g.userData.near||640,Math.min(2600,size*2.4)));
   const l=$('list'), on=l.querySelector('button.on'); if(on) l.scrollTop=on.offsetTop-l.clientHeight/2}
 function offer(i){OF=i; build(); one={}; val={}; steps(); cur=0; mode=mode=='guide'?'all':mode; apply(); chips(); $('nb').textContent=ST.length; [...$('offers').children].forEach((c,j)=>c.classList.toggle('on',i==j))}
 OFF.forEach((o,i)=>{const d=document.createElement('div'); d.className='card choix'; d.tabIndex=0; d.setAttribute('role','button'); d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault(); d.click()}}; d.innerHTML=`<h3>${o.n}</h3><span class="prix">${o.p} €</span>${o.d}<span class="warn">${o.w}</span><a href="https://yosepower.com/products/${o.h}" target="_blank" rel="noopener">Voir la fiche</a>`; d.onclick=e=>{if(e.target.tagName!='A'){mode='all'; offer(i); view()}}; $('offers').append(d)});
