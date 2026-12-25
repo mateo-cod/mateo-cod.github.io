@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
 <title>Électrifier le Carratt : le tuto pas à pas</title>
 <meta name="claude:search" content="Tutoriel en français pour électrifier un vélo Carratt Cristall avec un kit à moins de 500 euros : modèle 3D à manipuler, vue éclatée des pièces ajoutées, montage pas à pas vis par vis, comparaison de trois kits, compatibilité et règles du vélo à assistance électrique.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -49,12 +49,23 @@ input[type=number]{font:inherit;width:6rem;padding:6px;border:1px solid var(--li
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px}
 footer{margin-top:48px;background:var(--dark);color:#ddd;padding:26px 0;font-size:.88rem}
 @media(max-width:900px){.atelier{grid-template-columns:1fr}.scene{top:0;position:static}#v{height:56vh}}
-@media(max-width:700px){.top{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:6px 12px}.top button{flex:none}}
+@media(max-width:700px){.top{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:6px 12px}.top button{flex:none}.top>*{flex:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body:not(.simple) #tete,body:not(.simple) #recentre,body:not(.simple) #astuce,#astuce[hidden],body:not(.simple) #accueil,body:not(.simple) #feuille,#feuille[hidden],#accueil[hidden]{display:none!important}
 #recentre,#astuce{display:none}
 .outil,.verif{border-radius:14px;padding:10px 14px;margin-top:10px;background:var(--bg2)}.verif{background:#eef7f1}.outil b,.verif b{display:block;font-size:.8rem;color:var(--sub)}
-#step p{margin:.4rem 0}details.plus{padding:8px 14px;margin:10px 0 0}
+#step p{margin:.4rem 0}
+.geste{display:flex;align-items:center;gap:12px;margin:6px 0 2px}.geste b{font:700 1.9rem/1.05 "Source Serif 4",Georgia,serif;margin-right:auto}.geste svg{flex:none}
+.ecoute{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:76px;min-height:64px;padding:4px;border-radius:18px;font-size:1.5rem;line-height:1.1;background:#fff3d6;border:2px solid var(--gold)}.ecoute span{font-size:.75rem}
+body.simple #step p.phrase{font-size:1.4rem;line-height:1.45;font-weight:600;margin:.5rem 0 .7rem}
+.rond,.fort,.bon,.kit-outil{border-radius:16px;padding:10px 14px;margin-top:10px;font-size:1.1rem}
+.rond{background:#fff0e0;border:2px solid #ff7a00}.fort{background:#fff3d6}.bon{display:flex;gap:10px;background:#eef7f1}
+.kit-outil{display:flex;align-items:center;gap:14px;background:var(--bg2);font-weight:600}.kit-outil i{flex:none;width:42px;display:grid;place-items:center;font-style:normal;font-size:2rem}
+details.grands{font-size:.95rem;color:var(--sub);margin:14px 0 0}
+ol.etapes{margin:10px 0 0;padding:0;list-style:none;counter-reset:n}ol.etapes li{counter-increment:n;display:flex;gap:12px;margin:0 0 12px;font-size:1.2rem;line-height:1.45}ol.etapes li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 1rem/30px Inter,sans-serif;text-align:center}
+.sens,.fort,.gare,.bon{display:flex;gap:12px;border-radius:16px;margin-top:8px;padding:10px 12px;font-size:1.05rem;line-height:1.45}.sens i,.fort i,.gare i,.bon i{flex:none;font-style:normal;font-size:1.5rem}.sens{background:var(--bg2)}.fort{background:#fff3d6}.gare{background:#fdeae6;border:2px solid var(--rouge)}
+body.simple .scene{flex-basis:37%}body.simple #step{padding:8px 16px 14px}.geste{margin:2px 0 0}.ecoute{min-height:56px}body.simple #step p.phrase{margin:.3rem 0 .4rem;font-size:1.3rem;line-height:1.4}.rond,.fort,.bon,.kit-outil{margin-top:8px;padding:8px 12px}
+.bienvenue{font-size:1.35rem!important;line-height:1.7}details.plus{padding:8px 14px;margin:10px 0 0}
 body.simple{overflow:hidden;background:#fff}
 body.simple>.top,body.simple>header,body.simple>footer,body.simple>.skip,body.simple main>section:not(#montage),body.simple #montage>h2{display:none}
 body.simple .wrap{max-width:none;padding:0}
@@ -87,10 +98,20 @@ body.simple #next{background:var(--ink);border-color:var(--ink);color:#fff}
 #f-corps>*{flex:none}#f-corps section{padding:0}
 .gbtn{width:100%;min-height:64px;font-size:1.15rem;border-radius:18px;flex:none}.gbtn.plein{background:var(--ink);border-color:var(--ink);color:#fff}.gbtn.discret{border:0;color:var(--blue);text-decoration:underline;font-size:1rem}
 @media(orientation:landscape){body.simple .atelier{display:grid;grid-template-columns:55% 45%;grid-template-rows:auto auto minmax(0,1fr)}body.simple #tete,body.simple #ligne{grid-column:1/-1}body.simple .scene,body.simple .panneau{grid-row:3;height:100%}}
+body.simple #step .geste{display:flex;align-items:center;gap:12px;margin:2px 0 0}body.simple #step .geste svg{width:58px;height:58px;flex:none}body.simple #step .geste b{font-size:2.6rem;line-height:1.05}
+body.simple #step .kit-outil{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-top:10px}body.simple #step .kit-outil span{font-size:1.7rem;font-weight:800;line-height:1.2}
+body.simple #step .rond{margin-top:10px;padding:12px 14px}body.simple #step .rond b{display:block;font-size:2.1rem;line-height:1.1}body.simple #step .rond span{font-size:1.05rem}
+body.simple #step .ecoute{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:10px;min-height:56px;font-size:1.25rem}
+body.simple #step .ecoute span{font-size:1.25rem}
+body.simple #step h4{font:700 1.3rem Inter,sans-serif;margin:22px 0 0;padding-top:14px;border-top:3px solid var(--bg2)}
+.rate{font-size:1.1rem;line-height:1.45}.rate p{margin:8px 0 0}
+body.simple #step dl{font-size:1.05rem}
+.role{background:#eaf1fb;border-radius:16px;margin-top:12px;padding:10px 14px;font-size:1.1rem;line-height:1.45}.role b{font-size:1.3rem}.role p{margin:6px 0 0}
+.achat a{display:block;background:var(--bg2);border-radius:14px;padding:14px;margin-top:10px;font-size:1.1rem;font-weight:600}.achat p{font-size:1.05rem}
 </style></head><body>
 <script>{const h=location.hash, petit=matchMedia('(max-width:700px),(pointer:coarse) and (max-width:1000px)').matches; if(h=='#guide'||(petit&&h!='#complet')) document.body.classList.add('simple')} setTimeout(()=>{const b=document.getElementById('go'); if(b&&b.disabled) b.textContent='Pas d\u2019internet ? Recharge la page'},20000)</script>
-<div id="accueil"><h1>Électrifier le vélo</h1><p><span id="a-nb">49</span> étapes, une seule à la fois.<br>Prends ton temps.</p><p><small id="a-kit"></small></p>
-<button class="gbtn plein" id="go" disabled>Chargement…</button><button class="gbtn" id="debut" hidden>Recommencer au début</button><button class="gbtn" id="a-avant" >Outils et conseils</button><button class="gbtn discret" id="a-complet">Voir la page complète</button></div>
+<div id="accueil"><h1>Électrifier le vélo</h1><p class="bienvenue">🚲 ➜ ⚡<br>On met un moteur sur le vélo.<br><span id="a-nb">49</span> petites étapes.</p><p><small id="a-kit"></small></p>
+<button class="gbtn plein" id="go" disabled>Chargement…</button><button class="gbtn" id="debut" hidden>Recommencer au début</button><button class="gbtn" id="a-avant" >Pour les grands : outils et règles</button><button class="gbtn discret" id="a-complet">Voir la page complète</button></div>
 <div id="feuille" hidden role="dialog" aria-modal="true" aria-labelledby="f-titre"><div id="f-tete"><h2 id="f-titre"></h2><button id="f-fermer">Fermer ✕</button></div><div id="f-corps"></div></div>
 <a class="skip" href="#montage">Aller au montage</a>
 <nav class="top" aria-label="Sections"><span class="logo">Carratt <b>électrique</b></span>
@@ -114,7 +135,8 @@ body.simple #next{background:var(--ink);border-color:var(--ink);color:#fff}
 <tr><td>Leviers à coupure</td><td>freins V</td><td>leviers mécaniques</td><td>Compatibles d'après la fiche du kit C (freins V et disques).</td></tr>
 <tr><td>Capteur de pédalage</td><td>pédalier à axe carré (vu sur les photos)</td><td>pas pour Hollowtech II ni Octalink</td><td>Compatible.</td></tr>
 <tr><td>Roue libre (kit A)</td><td>6 vitesses : presque toujours vissée</td><td>moteur à roue libre vissée</td><td>Compatible si la tienne est bien vissée.</td></tr></table></div></section>
-<section id="kits"><h2>Choisir le kit</h2><p>Trois kits en vente à moins de 500 € sur yosepower.com (prix lus le 25/12/2026). La 3D et les étapes suivent le kit choisi.</p><div id="offers" class="cartes"></div></section>
+<section id="kits"><h2>Choisir le kit</h2><p>Trois kits en vente à moins de 500 € sur yosepower.com (prix lus le 25/12/2026). La 3D et les étapes suivent le kit choisi.</p><div id="offers" class="cartes"></div>
+<div class="card" id="bras-couple"><h3>En plus : le bras de couple (obligatoire avec ces kits)</h3><p>Le moteur tourne autour de son axe. Quand il pousse, il essaie aussi de faire tourner l'axe. Le bras de couple le retient : sans lui, l'axe peut tourner, arracher le fil du moteur et abîmer le cadre ou la fourche, jusqu'à faire sortir la roue.</p><p>Il se pose à gauche : l'anneau sur les côtés plats de l'axe, le collier métal autour du tube. La 3D le montre et le montage l'explique geste par geste.</p><p><a href="https://www.amazon.fr/dp/B0F13HBCZM" target="_blank" rel="noopener">Le modèle dessiné : lot de 2, sur Amazon</a> · <a href="https://ozo-electric.com/en/torque-arm/991342-torque-arm-collier-fourche.html" target="_blank" rel="noopener">Autre modèle à collier chez OZO, 25 € le 25/12/2026</a></p><p><small>Demande au vendeur du moteur la taille de son axe avant de commander.</small></p></div></section>
 <section id="outils"><h2>Les outils à sortir</h2><div class="card"><table>
 <tr><th>Outil</th><th>Pour quoi</th></tr>
 <tr><td>Clés Allen 2, 3, 4, 5 et 8 mm</td><td>Support, leviers, câbles, manivelle</td></tr>
@@ -524,15 +546,29 @@ function buildKit(q){
   plane(mo,66,15,label('36V 250W','#cfd3d8',null),c.clone().add(V(0,30,39.8)));
   screw('eD','Écrou d\'axe moteur, côté droit',c.clone().setZ(front?57:75),[0,0,1],12,14,true); screw('eG','Écrou d\'axe moteur, côté gauche',c.clone().setZ(front?-62:-85),[0,0,-1],12,14,true);
   screw('e0D','Écrou d\'axe d\'origine droit',c.clone().setZ(front?57:74),[0,0,1],front?9:10,14,true); screw('e0G','Écrou d\'axe d\'origine gauche',c.clone().setZ(front?-57:-74),[0,0,-1],front?9:10,14,true);
-  // bras de couple : plaque plate contre la patte, collier autour du tube
-  const az=front?-58.5:-82, leg=front?K.mm(110).setZ(-65):V(105,-12.6,-67), d=front?K.U.clone():V(105,-12.6).normalize(), e=front?K.mm(110).addScaledVector(K.PU,29):V(105,-12.6);
-  const br=part('bras','Bras de couple (à acheter en plus)',[0,-70,-230]), sh2=new T.Shape(), L=e.clone().setZ(0).sub(c.clone().setZ(0)), len=L.length();
-  sh2.absarc(0,0,15,Math.PI/2,1.5*Math.PI); sh2.lineTo(len,-9); sh2.absarc(len,0,9,-Math.PI/2,Math.PI/2); sh2.lineTo(0,15); const ho=new T.Path(); ho.absarc(0,0,6.5,0,Math.PI*2,true); sh2.holes.push(ho);
-  const am=add(br,new T.ExtrudeGeometry(sh2,{depth:5,bevelEnabled:false,curveSegments:24}),steel(),c.clone().setZ(az-2.5)); am.rotation.z=Math.atan2(L.y,L.x);
+  // bras de couple « universel » d'après la photo du vendeur : anneau à méplats sur l'axe, rondelle en C, bras courbe, articulation, collier métal à vis sans fin
+  const az=front?-58.5:-82, leg=front?K.mm(110).setZ(-65):V(105,-12.6,-67), tu=(front?K.U.clone():V(1,-.06)).normalize(), RC=front?20:13.5,
+    but=front?K.mm(110).addScaledVector(K.PU,29).setZ(az):V(105,-12.6,az), bout=leg.clone().add(but.clone().sub(leg).normalize().multiplyScalar(RC+4.5));
+  const br=part('bras','Bras de couple (à acheter en plus)',[0,-70,-230]), inox=()=>P(0xd8dce0,{metalness:.95,roughness:.28});
+  const plat=(sh,mat,ep,z)=>add(br,new T.ExtrudeGeometry(sh,{depth:ep,bevelEnabled:true,bevelSize:.7,bevelThickness:.7,bevelSegments:2,curveSegments:40}),mat,V(0,0,z-ep/2));
+  const an=new T.Shape(); an.absarc(c.x,c.y,16,0,Math.PI*2); const tr=new T.Path(); tr.absarc(c.x,c.y,6.3,0,Math.PI*2,true); an.holes.push(tr); plat(an,inox(),4,az);
+  // bras en C : bombé vers l'avant de la fourche, ou sous la base arrière
+  const fin=V(bout.x,bout.y), deb=V(c.x,c.y), dir=fin.clone().sub(deb).normalize(), cote=front?V(K.PU.x,K.PU.y).normalize():V(0,-1), mi=deb.clone().add(fin).multiplyScalar(.5).addScaledVector(cote,front?24:30),
+    d0=deb.clone().addScaledVector(mi.clone().sub(deb).normalize(),13), pts=[], g1=[], g2=[];
+  for(let i=0;i<=28;i++){const t=i/28; pts.push(d0.clone().multiplyScalar((1-t)*(1-t)).addScaledVector(mi,2*t*(1-t)).addScaledVector(fin,t*t))}
+  pts.forEach((p,i)=>{const tg=pts[Math.min(28,i+1)].clone().sub(pts[Math.max(0,i-1)]).normalize(), nn=V(-tg.y,tg.x), w=7-2*i/28; g1.push(p.clone().addScaledVector(nn,w)); g2.push(p.clone().addScaledVector(nn,-w))});
+  const cb=new T.Shape(); cb.moveTo(g1[0].x,g1[0].y); g1.forEach(p=>cb.lineTo(p.x,p.y)); g2.reverse().forEach(p=>cb.lineTo(p.x,p.y)); plat(cb,inox(),4,az);
+  // les deux petites vis de l'anneau, la rondelle en C sous l'écrou, l'articulation et son tonneau moleté
+  for(const s of [-1,1]){const p=V(c.x,c.y,az-2).addScaledVector(V(-dir.y,dir.x),s*11.5); rod(br,p.clone(),p.clone().setZ(az-4.2),4.6,steel()); rod(br,p.clone().setZ(az-4.2),p.clone().setZ(az-4.6),2,black())}
+  ring(br,9.2,1.6,steel(),V(c.x,c.y,az-3),Math.PI*1.55,.7);
+  rod(br,V(fin.x,fin.y,az),bout,7,inox()); rod(br,bout.clone().addScaledVector(tu,-10),bout.clone().addScaledVector(tu,10),9,inox()); for(let k=-7;k<=7;k+=3.5) rod(br,bout.clone().addScaledVector(tu,k-.6),bout.clone().addScaledVector(tu,k+.6),10,steel());
+  rod(br,V(fin.x,fin.y,az+2),V(fin.x,fin.y,az-4),6,steel());
   if(!front) rod(br,c.clone().setZ(-79.5),c.clone().setZ(-73.5),20,steel());
-  const co=part('serre','Collier du bras de couple',[0,-150,-230]); const tu=front?K.U.clone():V(1,-.06).normalize(); const t=add(co,new T.TorusGeometry(front?20:13.5,2.6,10,40),chrome(),leg); t.quaternion.setFromUnitVectors(V(0,0,1),tu);
-  rod(co,leg.clone().addScaledVector(front?K.PU:V(0,0,-1),front?20:12),e.clone().setZ(front?az-5:az+4),8,chrome());
-  screw('vbr','Vis du collier de bras de couple',e.clone().setZ(az-3),[0,0,-1],5,12);
+  const co=part('serre','Collier métal du bras de couple',[0,-150,-230]), bd=add(co,new T.CylinderGeometry(RC,RC,9,48,1,true),P(0xc9ced4,{metalness:.95,roughness:.35,side:T.DoubleSide}),leg); bd.quaternion.setFromUnitVectors(V(0,1,0),tu);
+  for(const s of [-4.5,4.5]){const t=add(co,new T.TorusGeometry(RC,.8,8,48),inox(),leg.clone().addScaledVector(tu,s)); t.quaternion.setFromUnitVectors(V(0,0,1),tu)}
+  const vr=(front?V(0,0,-1).addScaledVector(K.PU,.25):V(0,-.75,-.66)); vr.addScaledVector(tu,-vr.dot(tu)).normalize(); const tg=tu.clone().cross(vr).normalize(); if(front?tg.dot(K.PU)>0:tg.y>0) tg.negate();
+  const lg=leg.clone().addScaledVector(vr,RC+2.6), bo=add(co,new T.BoxGeometry(12,11,6),inox(),lg); bo.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(tg,tu,tg.clone().cross(tu)));
+  screw('vbr','Vis du collier métal',lg.clone().addScaledVector(tg,7),[tg.x,tg.y,tg.z],4,10,true);
   // capteur de pédalage Ø45 x 7 mm
   const pas=part('pas','Disque d\'aimants Ø45 × 7 mm',[0,0,-300]); const dk=new T.Shape(); dk.absarc(0,0,22.5,0,PI*2); const h=new T.Path(); h.absarc(0,0,8,0,PI*2,true); dk.holes.push(h); add(pas,new T.ExtrudeGeometry(dk,{depth:7,bevelEnabled:false,curveSegments:32}),black(),BB.clone().setZ(-49)); for(let i=0;i<12;i++){const a=i*PI/6; rod(pas,BB.clone().add(V(Math.cos(a)*16,Math.sin(a)*16,-50)),BB.clone().add(V(Math.cos(a)*16,Math.sin(a)*16,-48)),5,silver())}
   const se=part('capteur','Capteur de pédalage',[0,110,-300]); bx(se,18,26,8,gloss(),BB.clone().add(V(16,26,-46)),-.55,4);
@@ -591,12 +627,12 @@ function buildKit(q){
     const f=part(id,name,[ax.x*35,ax.y*35,ax.z*35]); f.userData.near=300; corps(f,fin(p,ax,40),ax.clone().negate(),coul,15,20); tube(f,[fin(p,ax,40),fin(p,ax,58),fin(p,ax,76)],6.5,noir(),20) }
   // moteur
   const b0=plus(hub,0,0);
-  if(!front){ const m1=V(112,-30,-74), m2=V(BB.x-14,BB.y-40,-34);
+  if(!front){ const m1=V(112,-48,-68), m2=V(BB.x-14,BB.y-40,-34);
     cable('cM1','Câble moteur : sortie de roue',[b0,V(16,-34,-96),V(55,-40,-84),m1]);
     cable('cM2','Câble moteur : sous la base arrière',[m1,V(BB.x-130,BB.y+1,-53),V(BB.x-45,BB.y-24,-34),m2]);
     cable('cM3','Câble moteur : jusqu\'au contrôleur',[m2,V(BB.x+6,BB.y-36,-40),V(BB.x+30,BB.y-4,-42),onS(72).add(V(12,2,-36)),...monte(PM,-1)]) }
-  else { const m1=K.mm(110).setZ(-88), m2=onH(490).add(V(-6,0,-31));
-    cable('cM1','Câble moteur : sortie de roue',[b0,plus(hub,8,-32,-18),plus(hub,-12,-20,-32),m1]);
+  else { const m1=K.mm(110).addScaledVector(K.PU,-6).setZ(-101), m2=onH(490).add(V(-6,0,-31));
+    cable('cM1','Câble moteur : sortie de roue',[plus(hub,0,0,-15),plus(hub,8,-32,-34),plus(hub,-14,-24,-44),m1]);
     cable('cM2','Câble moteur : le long de la fourche',[m1,K.mm(230).setZ(-90),K.mm(330).setZ(-103),plus(crown,-16,16,-102),plus(crown,-8,62,-62),m2]);
     cable('cM3','Câble moteur : jusqu\'au contrôleur',[m2,along(520,-28,-22),along(260,-28,-24),along(80,-22,-32),V(BB.x+30,BB.y+4,-40),onS(72).add(V(12,2,-34)),...monte(PM,-1)]) }
   // capteur
@@ -663,7 +699,7 @@ function steps(){
   }
   s('bras','Enfile le bras de couple sur les méplats de l\'axe, côté gauche, le long '+(fr?'du fourreau de fourche':'de la base arrière')+'.','Les mains','Aucun jeu sur les méplats : sinon ce n\'est pas le bon modèle.',{add:['bras']});
   s('serre','Passe le collier autour '+(fr?'du fourreau':'de la base')+' et dans le bras.','Les mains',fr?'Le collier ne gêne ni la suspension ni le frein.':'Le collier ne touche pas la chaîne.',{add:['serre']});
-  s('vbr','Serre la vis du collier.','Allen 4 mm','Le bras ne glisse plus à la main.',{add:['vbr']});
+  s('vbr','Serre la vis du collier.','Tournevis plat ou clé de 7 mm','Le bras ne glisse plus à la main.',{add:['vbr']});
   s('eG','Pose rondelles et écrou gauche, sans bloquer.','Clé de 18 mm (vérifie la taille)','Rondelles dans l\'ordre de la notice.',{add:['eG']});
   s('eD','Pose l\'écrou droit, centre la roue, puis serre les deux en alternant, au couple de la notice (souvent 30 à 40 N·m).','Clé dynamométrique, douille de 18 mm','La jante est à égale distance des deux patins et tourne sans toucher.',{add:['eD']});
   s(fr?'frav':'frar','Raccroche le coude du frein.','Les mains','La roue s\'arrête net quand on serre le bras.',{still:true});
@@ -789,9 +825,9 @@ function animate(now){ if(mode!='guide') return; const x=ST[cur], k=stepK(now); 
   const g=parts[x.p], h=helper.userData; if(!g||x.still||CABLES.includes(x.p)) return;
   if(h.ln){const off=g.userData.ax?g.userData.ax.u.clone().multiplyScalar(g.userData.ax.travel*k):g.userData.ex.clone().multiplyScalar(k); h.ln.ln.geometry.setFromPoints([h.ln.c0,h.ln.c0.clone().add(off)]); h.ln.ln.computeLineDistances()}
   if(h.tool&&g.userData.ax){h.tool.position.copy(g.position); h.tool.quaternion.copy(g.quaternion); h.ar.ar.position.copy(h.ar.p0).addScaledVector(g.userData.ax.u,g.userData.ax.travel*k)} }
-const DIM={batterie:['368 × 90 × 107 mm, 36 V 18 Ah','382 × 130 × 68 mm, 36 V 13 Ah'],rail:['support de 388 mm, deux vis à 64 mm d\'entraxe (standard porte-bidon)'],moteur:['Ø136 mm, largeur 138 mm, jante Ø634,5 mm','Ø130 mm, largeur 100 mm, jante Ø634,5 mm'],pas:['Ø45 × 7 mm, alésage 16 mm'],pb2:['443 × 156 mm, hauteur 391 mm, pieds écartés de 140 à 145 mm'],ecran:['dimensions estimées : la fiche ne les donne pas'],bras:['dimensions indicatives : dépend du modèle acheté']};
-const TQ={eD:'30 à 40 N·m',eG:'30 à 40 N·m',vmG:'35 à 45 N·m',vr1:'4 à 5 N·m',vr2:'4 à 5 N·m',vpbD:'5 à 8 N·m',vpbG:'5 à 8 N·m',vpbH1:'5 à 8 N·m',vpbH2:'5 à 8 N·m',levDv:'5 à 7 N·m',levGv:'5 à 7 N·m',cbD:'6 à 8 N·m',cbG:'6 à 8 N·m',vec:'2 à 3 N·m, sans écraser',vph:'5 à 6 N·m',vbr:'4 à 5 N·m',vps:'1 à 2 N·m'};
-function specs(x){const g=parts[x.p]; let h=''; if(!g) return h; const sc=g.userData.sc;
+const DIM={batterie:['368 × 90 × 107 mm, 36 V 18 Ah','382 × 130 × 68 mm, 36 V 13 Ah'],rail:['support de 388 mm, deux vis à 64 mm d\'entraxe (standard porte-bidon)'],moteur:['Ø136 mm, largeur 138 mm, jante Ø634,5 mm','Ø130 mm, largeur 100 mm, jante Ø634,5 mm'],pas:['Ø45 × 7 mm, alésage 16 mm'],pb2:['443 × 156 mm, hauteur 391 mm, pieds écartés de 140 à 145 mm'],ecran:['dimensions estimées : la fiche ne les donne pas'],bras:['forme dessinée d\'après la photo du vendeur ; dimensions estimées']};
+const TQ={eD:'30 à 40 N·m',eG:'30 à 40 N·m',vmG:'35 à 45 N·m',vr1:'4 à 5 N·m',vr2:'4 à 5 N·m',vpbD:'5 à 8 N·m',vpbG:'5 à 8 N·m',vpbH1:'5 à 8 N·m',vpbH2:'5 à 8 N·m',levDv:'5 à 7 N·m',levGv:'5 à 7 N·m',cbD:'6 à 8 N·m',cbG:'6 à 8 N·m',vec:'2 à 3 N·m, sans écraser',vph:'5 à 6 N·m',vps:'1 à 2 N·m'};
+function specs(x){const g=parts[x.p]; let h=''; if(!g) return h; const sc=g.userData.sc; if(x.p=='vbr') return '<dl><dt>Vis</dt><dd>vis du collier métal, fournie avec le bras</dd><dt>Clé</dt><dd>tournevis plat ou petite douille, selon le collier (souvent 7 mm)</dd></dl>';
   if(sc&&!x.still){const d=sc.d; h+=`<dt>Vis</dt><dd>${sc.hex?'écrou ou tête hexagonale':sc.headless?'sans tête':'tête creuse'} M${d} × ${String(PITCH[d]).replace('.',',')}, longueur modélisée ${sc.len} mm</dd><dt>Clé</dt><dd>${sc.hex?'plate ou douille de '+sc.fl+' mm':'Allen '+KEY[d]+' mm'}</dd>`;
     if(TQ[x.p]) h+=`<dt>Serrage</dt><dd>${TQ[x.p]} (courant)</dd>`; h+=`<dt>Sens</dt><dd>${isOut(x)?'dévisser : sens inverse des aiguilles, vu côté tête':'visser : sens des aiguilles, vu côté tête'}</dd>`}
   const dm=DIM[x.p]; if(dm){const i=x.p=='moteur'?(OF?1:0):x.p=='batterie'?(OF==2?1:0):0; h+=`<dt>Cotes</dt><dd>${dm[i]}</dd>`}
@@ -853,7 +889,7 @@ const reprise=()=>Math.min(lire('etape-'+OF,0),ST.length-1);
 function accueil(){fermer(); const e=reprise(); $('go').disabled=false; $('go').textContent=e>0?`Reprendre à l'étape ${e+1}`:'Commencer'; $('a-nb').textContent=ST.length; $('a-kit').textContent=OFF[OF].n; $('debut').hidden=e==0; $('accueil').hidden=false}
 function ouvrir(i){fermer(); $('accueil').hidden=true; ecran(i)}
 function ecran(i){go(i); ecrire('etape-'+OF,cur); $('ou').textContent=`Étape ${cur+1} sur ${ST.length}`; $('barre').style.width=100*(cur+1)/ST.length+'%';
-  $('next').textContent=cur==ST.length-1?'Terminer ✓':'Suivant ▶'; $('astuce').hidden=cur>0; box.classList.remove('bouge'); $('step').scrollTop=0; suite()}
+  $('next').textContent=cur==ST.length-1?'Fini ✓':'C\'est fait ▶'; $('astuce').hidden=cur>0; box.classList.remove('bouge'); $('step').scrollTop=0; suite()}
 function suite(){const s=$('step'); s.parentElement.classList.toggle('suite',s.scrollHeight-s.scrollTop-s.clientHeight>12)}
 $('step').addEventListener('scroll',suite); $('step').addEventListener('toggle',suite,true); addEventListener('resize',()=>simple()&&suite());
 function avant(){const n=['avant','compat','outils','regles'].map(id=>$(id).cloneNode(true)); n.forEach(x=>{x.removeAttribute('id'); x.querySelectorAll('[id]').forEach(y=>y.removeAttribute('id'))}); feuille('Avant de commencer',n)}
@@ -861,12 +897,12 @@ function parties(){const l=[]; ST.forEach((x,i)=>{if(!i||x.sec!==ST[i-1].sec) l.
 function ecrirePlusGros(on){document.documentElement.classList.toggle('gros',on); ecrire('gros',on); $('ts').setAttribute('aria-pressed',on)}
 function menu(){feuille('Menu',[gros('Revenir à l\'étape',fermer,'plein'), gros('Aller à une autre partie',parties),
   gros(document.documentElement.classList.contains('gros')?'Écrire normalement':'Écrire plus gros',()=>{ecrirePlusGros(!document.documentElement.classList.contains('gros')); menu()}),
-  gros('Outils et conseils',avant), gros('Retour à l\'accueil',accueil), gros('Page complète (tous les kits)',()=>modeSimple(false),'discret')])}
+  gros('Changer la voix',changerVoix), gros('Outils et conseils',avant), gros('Retour à l\'accueil',accueil), gros('Page complète (tous les kits)',()=>modeSimple(false),'discret')])}
 function modeSimple(on){B.classList.toggle('simple',on); fermer(); if(on) accueil(); else {$('accueil').hidden=true; apply(); view(); scrollTo(0,0)}}
 $('go').onclick=()=>ouvrir(reprise()); $('debut').onclick=()=>ouvrir(0); $('a-avant').onclick=avant; $('a-complet').onclick=()=>modeSimple(false);
 $('menu').onclick=menu; $('f-fermer').onclick=fermer; $('guidee').onclick=()=>modeSimple(true);
 $('next').onclick=()=>{if(!simple()) return go(mode=='guide'?cur+1:cur); done[OF+':'+cur]=true; try{localStorage.setItem('carratt-fait',JSON.stringify(done))}catch(e){}
-  if(cur<ST.length-1) return ecran(cur+1); ecrire('etape-'+OF,0); const p=document.createElement('p'); p.textContent='Toutes les étapes sont passées. Avant de rouler, fais contrôler le vélo par un vélociste.'; feuille('Bravo, c\'est monté !',[p,gros('Retour à l\'accueil',accueil,'plein')])};
+  if(cur<ST.length-1) return ecran(cur+1); ecrire('etape-'+OF,0); const p=document.createElement('p'); p.textContent='Le vélo a son moteur. Avant de rouler, demande à un marchand de vélos de tout vérifier.'; feuille('Bravo, c\'est monté !',[p,gros('Retour à l\'accueil',accueil,'plein')])};
 $('prev').onclick=()=>{if(!simple()) return go(cur-1); if(cur==0) accueil(); else ecran(cur-1)};
 $('recentre').onclick=()=>{go(cur); box.classList.remove('bouge')};
 O.addEventListener('start',()=>{box.classList.add('bouge'); $('astuce').hidden=true});
@@ -876,5 +912,169 @@ $('offers').addEventListener('click',()=>ecrire('kit',OF));
 ecrirePlusGros(lire('gros',false));
 if(simple()) accueil();
 window.dbg.ouvrir=ouvrir; window.dbg.accueil=accueil; window.dbg.simple=modeSimple;
+
+// ---------- version très simple (téléphone) : un geste, une phrase, un dessin ----------
+// [morceau unique du texte d'origine, gestes dans l'ordre, « c'est bon quand », geste, attention]
+const FICHES=[
+['Photographie les deux côtés',['Pose le vélo sur un support de réparation, pour que les roues tournent dans le vide.','La batterie neuve reste débranchée, dans son carton.','Prends en photo les deux côtés du vélo et chaque câble : tu pourras tout remettre pareil.','Étale les pièces du kit et compare-les avec la liste du vendeur.'],'Il ne manque aucune pièce.','regarde'],
+['Décroche le câble du frein arrière',['Au niveau de la roue arrière, deux bras serrent la jante : c\'est le frein.','Serre ces deux bras l\'un vers l\'autre avec une main.','De l\'autre main, sors le tuyau coudé en métal de son petit support.','Relâche : les bras s\'écartent.'],'La roue tourne, les bras écartés.','enleve','Ne dévisse pas la vis qui pince le câble : elle ne sert qu\'au changement de levier, plus tard.'],
+['Chaîne sur le plus petit pignon',['En pédalant à la main, passe la chaîne sur la plus petite roue dentée arrière.','Dévisse l\'écrou de la roue, à droite, côté chaîne.','Pose l\'écrou et les rondelles sur un chiffon, dans l\'ordre où tu les enlèves.'],'L\'écrou droit est enlevé et tu as toutes les rondelles.'],
+['Même chose à gauche',['Passe de l\'autre côté du vélo.','Dévisse l\'écrou de gauche avec la même clé.','Range les rondelles dans l\'ordre.'],'Les pattes du porte-bagages restent bien sur le cadre.'],
+['Tire le dérailleur vers l\'arrière',['D\'une main, tire vers l\'arrière le dérailleur (la pièce à deux petites roues qui guide la chaîne).','De l\'autre, fais descendre la roue hors du cadre.','Dégage la chaîne et pose la roue à plat, roues dentées vers le haut.'],'La roue est sortie.','enleve','Ne tords pas la petite patte qui tient le dérailleur.'],
+['Sors la roue libre',['Les roues dentées de l\'ancienne roue vont sur la roue à moteur.','Place le démonte-roue libre au centre des roues dentées, prends la grosse clé et tourne vers la gauche. C\'est dur au début, c\'est normal.','Visse le bloc à la main sur la roue à moteur, bien droit, vers la droite.'],'Le bloc est droit et tourne librement dans un sens.','visse','Si ça force dès le premier tour, dévisse et recommence : il est de travers.'],
+['Monte chambre et pneu sur la jante du kit',['Monte la chambre à air et le pneu sur la roue à moteur, puis gonfle.','Présente la roue : roues dentées à droite, fil du moteur à gauche, sortie vers le bas.','Le moteur est 3 mm plus large que le cadre : écarte les deux pattes à la main, d\'environ 1,5 mm de chaque côté.','Remets la chaîne et pousse l\'axe au fond des deux pattes.'],'Les côtés plats de l\'axe sont entrés à fond dans les deux pattes.','pose','Aucun outil et aucune grande force sur le cadre en aluminium : il peut casser.'],
+['méplats de l\'axe, côté gauche, le long de la base',['Prends le bras de couple (à acheter en plus) : un anneau, un bras courbe et un collier en métal.','Retire la rondelle en C et l\'écrou de gauche s\'ils sont déjà sur l\'axe.','Enfile l\'anneau du bras sur les côtés plats de l\'axe, à gauche.','Tourne le bras courbe vers l\'avant, sous le tube du bas.','Ajoute la rondelle en C qui correspond aux côtés plats de ton axe.'],'L\'anneau n\'a aucun jeu sur l\'axe. S\'il tourne tout seul, ce n\'est pas la bonne taille.','pose'],
+['Passe le collier autour de la base',['Ouvre le collier métal : dévisse sa petite vis jusqu\'à ce que la bande se libère.','Passe la bande dans le bout arrondi du bras, puis autour du tube arrière gauche.','Remets le bout de la bande sous la petite vis et fais quelques tours.'],'Le collier entoure le tube et passe dans le bras, sans toucher la chaîne.','pose'],
+['Serre la vis du collier.',['Place le collier bien à plat contre le tube.','Serre sa petite vis, jusqu\'à ce que le collier ne glisse plus.'],'Le bras ne bouge plus quand tu le pousses fort.','','N\'écrase pas le tube : arrête-toi dès que le collier tient.'],
+['Pose rondelles et écrou gauche',['Remets les rondelles dans l\'ordre de la notice, à gauche.','Visse l\'écrou à la main, puis approche-le avec la clé sans le bloquer : on serre à l\'étape suivante.'],'Les rondelles sont dans le bon ordre.','','Ne coince pas le fil du moteur sous l\'écrou.'],
+['Pose l\'écrou droit, centre la roue',['Mets les rondelles et l\'écrou de droite.','Place la roue bien au milieu du cadre.','Serre les deux écrous petit à petit : un peu à droite, un peu à gauche, jusqu\'à la bonne force.'],'La roue est à égale distance des deux patins et tourne sans toucher.','','Le chiffre de serrage de la notice du kit passe avant celui de ce guide.'],
+['Raccroche le coude du frein',['Serre les deux bras du frein avec une main.','Remets le tuyau coudé dans son support.','Serre le levier au guidon pour vérifier.'],'La roue s\'arrête net.','pose'],
+['Retire le capuchon puis la vis',['Enlève le petit bouchon au centre de la manivelle gauche (le bras qui porte la pédale).','Dévisse la grosse vis qui est dessous.'],'La vis est sortie.','','Regarde l\'axe : il doit être carré. S\'il est rond avec des rainures (Hollowtech II ou Octalink), le capteur du kit ne va pas : arrête-toi.'],
+['Visse l\'extracteur',['Visse l\'arrache-manivelle dans le trou de la manivelle, à la main, jusqu\'au fond.','Tourne ensuite sa vis du milieu avec une clé : elle pousse sur l\'axe et la manivelle sort.'],'La manivelle est sortie et le filetage de son trou est intact.','enleve','Vissé de travers, l\'outil arrache le filetage : commence toujours à la main.'],
+['Enfile le disque d\'aimants',['Enfile le disque à aimants sur l\'axe des pédales (son trou fait 16 mm).','Mets sa face marquée comme sur la notice : la flèche suit le sens de pédalage.'],'Le disque tourne avec les pédales sans frotter.','pose','Il faut plus de 4 mm de place entre la manivelle et le cadre.'],
+['petite vis qui bloque le disque',['Si le disque a une toute petite vis, serre-la doucement.','S\'il n\'en a pas, passe à l\'étape suivante.'],'Le disque ne tourne pas seul sur l\'axe.'],
+['Fixe le capteur face aux aimants',['Le capteur est la petite pièce qui « voit » passer les aimants.','Fixe-le sur le cadre, juste en face du disque, avec les attaches en plastique.','Laisse entre 1 et 3 mm entre le capteur et les aimants : vérifie avec la petite règle.'],'Rien ne frotte quand tu pédales à l\'envers.','pose'],
+['Remonte la manivelle gauche',['Remets la manivelle gauche sur l\'axe carré.','Elle doit pointer à l\'opposé de la manivelle droite.'],'Une pédale est en haut quand l\'autre est en bas.','pose'],
+['Revisse la vis de manivelle',['Visse la grosse vis à la main, puis serre-la fort avec la clé qui mesure la force.','Remets le petit bouchon.'],'Aucun jeu quand tu secoues la manivelle.','','Mal serrée, la manivelle s\'abîme en quelques kilomètres.'],
+['porte-bidon',['Sur le grand tube en diagonale, enlève les deux vis du porte-bidon.','Mesure l\'écart entre les deux trous : 64 mm.'],'Les deux trous filetés sont solides. Si l\'un tourne dans le vide, il ne portera pas une batterie de 3 kg : demande à un vélociste.'],
+['Pose le support de 388 mm',['Pose le long support noir sur le grand tube, ses fentes en face des deux trous.','Avant de visser, essaie la batterie dessus pour voir si elle passe.'],'Ni le dérailleur, ni la fourche, ni tes jambes ne touchent la batterie.','pose','Sur ce vélo les trous sont bas. Si la batterie touche le tube de la selle ou le dérailleur avant, arrête-toi et demande au vendeur une plaque de décalage ou des colliers.'],
+['Visse le bas sans serrer',['Retire la batterie d\'essai.','Mets la vis dans le trou du bas et visse-la de quelques tours à la main.','Ne serre pas encore : le support doit pouvoir bouger.'],'La vis entre à la main, sans forcer.'],
+['Visse le haut, aligne',['Mets la vis dans le trou du haut.','Place le support bien droit sur le tube.','Serre les deux vis.'],'Le support ne bouge plus. S\'il vibre, ajoute un collier autour du tube.','','Les trous sont en aluminium : en forçant, tu les arraches.'],
+['Desserre le serre-câble du frein avant',['Au frein avant, repère la vis qui pince le câble.','Dévisse-la d\'un ou deux tours, sans l\'enlever.','Vérifie quel levier commande la roue avant.'],'Le câble coulisse. Note la longueur qui dépassait.','devisse'],
+['Desserre aussi celui du frein arrière',['Au frein arrière, dévisse de la même façon la vis qui pince le câble.'],'Les deux câbles sont libres : ils pourront sortir des leviers.','devisse'],
+['retire-les d\'abord, côté droit',['À droite, la poignée et la molette des vitesses sont devant le levier de frein : il faut les retirer en premier.','Glisse un tournevis fin et de l\'eau savonneuse sous la poignée, puis sors-la en la tournant.','Desserre la petite vis de la molette et fais-la glisser vers le bout du guidon.'],'La poignée et la molette sont enlevées.','enleve','Ne tire pas sur le câble des vitesses et garde les pièces dans l\'ordre.'],
+['collier de l\'ancien levier droit',['Dévisse la vis du collier qui serre l\'ancien levier de frein droit, sans la sortir.'],'Le levier tourne sur le guidon.'],
+['Fais glisser l\'ancien levier droit',['Sors le câble de l\'ancien levier droit.','Fais glisser le levier jusqu\'au bout du guidon et enlève-le.'],'Le levier est enlevé et le câble est libre.','enleve'],
+['Enfile le levier droit à coupure',['Le nouveau levier a un fil électrique : il coupe le moteur quand tu freines.','Enfile-le par le bout droit du guidon.','Remets le câble du frein dedans.','Tourne-le au même angle que l\'ancien.'],'Il est placé comme l\'ancien levier.','pose'],
+['Serre son collier (environ 5',['Serre la vis du collier du nouveau levier droit.'],'Le levier ne tourne plus à la main.'],
+['Remets la manette puis la poignée droit',['Remets la molette des vitesses à droite et serre sa petite vis.','Remets la poignée, bien à fond.'],'Toutes les vitesses passent et la poignée ne tourne pas.','pose'],
+['retire-les d\'abord, côté gauche',['À gauche, la poignée et la molette des vitesses sont devant le levier de frein : il faut les retirer en premier.','Glisse un tournevis fin et de l\'eau savonneuse sous la poignée, puis sors-la en la tournant.','Desserre la petite vis de la molette et fais-la glisser vers le bout du guidon.'],'La poignée et la molette sont enlevées.','enleve','Ne tire pas sur le câble des vitesses et garde les pièces dans l\'ordre.'],
+['collier de l\'ancien levier gauche',['Dévisse la vis du collier qui serre l\'ancien levier de frein gauche, sans la sortir.'],'Le levier tourne sur le guidon.'],
+['Fais glisser l\'ancien levier gauche',['Sors le câble de l\'ancien levier gauche.','Fais glisser le levier jusqu\'au bout du guidon et enlève-le.'],'Le levier est enlevé et le câble est libre.','enleve'],
+['Enfile le levier gauche à coupure',['Enfile le nouveau levier gauche par le bout du guidon.','Remets le câble du frein dedans.','Tourne-le au même angle que l\'ancien.'],'Il est placé comme l\'ancien levier.','pose'],
+['Remets la manette puis la poignée gauche',['Remets la molette des vitesses à gauche et serre sa petite vis.','Remets la poignée, bien à fond.'],'Toutes les vitesses passent et la poignée ne tourne pas.','pose'],
+['Retends et serre le câble avant',['Tire le câble du frein avant jusqu\'à ce que les patins soient tout près de la roue.','Serre la vis qui le pince.','Appuie plusieurs fois sur le levier.'],'La roue se bloque avant que le levier touche la poignée.','visse'],
+['Retends et serre le câble arrière',['Tire le câble du frein arrière jusqu\'à ce que les patins soient tout près de la roue.','Serre la vis qui le pince.','Appuie plusieurs fois sur le levier.'],'La roue se bloque avant que le levier touche la poignée.','visse'],
+['Pose l\'écran à droite',['Fixe le petit écran sur le guidon, à droite de la potence (la pièce qui tient le guidon).','Oriente-le pour pouvoir le lire assis sur la selle.'],'Tourne le guidon à fond des deux côtés : rien ne tape le cadre.','pose'],
+['Serre son collier, sans l\'écraser',['Serre la vis du collier de l\'écran, juste assez.'],'L\'écran ne tourne plus.','','Le collier casse si tu forces.'],
+['pose la gâchette côté gauche',['Cette petite manette est facultative : elle fait avancer le vélo quand tu marches à côté.','Si tu la veux, fixe-la côté gauche du guidon.'],'Elle est à portée du pouce et ne gêne pas le frein.','pose','La loi limite cette aide à 6 km/h. Si le vélo va plus vite avec, débranche-la et retire-la.'],
+['couche grise entre le support',['Voici le contrôleur : c\'est le cerveau du vélo, il commande le moteur.','Sur ce kit, c\'est la couche grise sous la batterie, avec « CONTRÔLEUR » écrit dessus.','Un gros fil en sort et se termine par trois prises.'],'Tu sais où il est : tous les fils vont vers lui.','regarde'],
+['Repère les trois prises',['La batterie reste enlevée.','Au bout du fil du cerveau, devant le tube de la selle, trouve les trois prises : moteur, capteur et fils du guidon.','Deux prises vont ensemble si elles ont la même couleur et le même nombre de petites tiges.'],'Tu as repéré les trois prises.','regarde','Les couleurs de ton kit peuvent être différentes de celles du dessin : suis la notice.'],
+['Le câble sort du bout de l\'axe',['Le fil du moteur sort du bout de l\'axe, côté gauche.','Fais-lui faire une petite boucle vers le bas avant de le remonter : la pluie goutte par terre au lieu d\'entrer dans le moteur.'],'La roue tourne sans toucher le fil.','fil'],
+['sous la base arrière gauche',['Fais suivre le fil sous le tube arrière gauche, jusque sous le pédalier.'],'Le fil suit le tube, sans pendre.','fil','Jamais du côté de la chaîne, ni près des rayons.'],
+['Attache le câble avec deux colliers',['Mets deux attaches en plastique autour du tube et du fil.','Serre juste assez pour que le fil ne bouge pas.','Coupe à ras ce qui dépasse.'],'Le fil tient sans être écrasé.','attache'],
+['remonte à droite du tube incliné',['Passe le fil sous le pédalier.','Remonte-le sur le côté du grand tube, jusqu\'à la prise du cerveau.','Ne branche pas encore.'],'Il reste un peu de mou avant la prise.','fil'],
+['Mets les deux flèches',['Trouve la petite flèche sur chaque moitié de la prise.','Mets les deux flèches l\'une en face de l\'autre.','Pousse tout droit, jusqu\'au bout.'],'Les flèches se touchent presque et on ne voit plus les tiges.','branche','Ne tourne jamais la prise : les petites tiges se tordent.'],
+['Fais partir le câble du capteur vers le haut',['Fais partir le fil du capteur vers le haut, loin de la manivelle et des roues dentées.','Amène-le jusqu\'à sa prise du cerveau.'],'Rien ne le touche quand tu pédales à l\'envers.','fil'],
+['Flèches face à face, pousse',['Mets la flèche de la prise en face de l\'autre flèche.','Pousse tout droit, sans tourner, jusqu\'au bout.'],'La prise est enfoncée à fond.','branche'],
+['Fais descendre le câble de l\'écran',['Fais descendre le fil de l\'écran le long de la potence.','Branche-le dans la boîte à prises placée à l\'avant du vélo (le raccord).'],'Même couleur des deux côtés et flèches alignées.','branche'],
+['câble du levier droit sur le raccord',['Branche le fil du levier droit dans le raccord.','C\'est lui qui coupe le moteur quand tu freines.'],'Le fil suit la gaine du frein sans la serrer.','branche'],
+['Même chose pour le levier gauche',['Branche le fil du levier gauche dans le raccord, de la même façon.'],'Les deux leviers sont branchés.','branche'],
+['Si tu as posé la gâchette',['Si tu as posé la petite manette d\'aide à la marche, branche son fil.','Sinon, laisse le capuchon sur sa prise.'],'Aucune prise inutilisée ne reste nue.','branche'],
+['Descends le gros câble du raccord',['Fais descendre le gros fil qui part du raccord, devant le tube qui porte le guidon.','Continue sous le grand tube, jusqu\'au cerveau.'],'Tourne le guidon à fond : le fil n\'est pas tiré.','fil'],
+['Branche-le sur sa prise',['Branche ce gros fil sur sa prise : flèche contre flèche.','Pousse tout droit, sans tourner.'],'La prise est enfoncée à fond.','branche'],
+['Mets les trois prises et les boucles',['Enroule le fil en trop en grandes boucles, sans le plier fort.','Range les trois prises et les boucles dans la pochette fournie, sur le tube de la selle.','Ferme-la et serre ses deux sangles.'],'Rien ne pend et tes genoux ne touchent pas la pochette.','range'],
+['Deux colliers à la colonne',['Mets deux attaches en plastique près du guidon, autour du tube avant.'],'Les freins reviennent bien quand tu lâches les leviers.','attache','N\'attache pas les câbles de frein avec : ils doivent coulisser.'],
+['sous le tube incliné, un collier en bas',['Attache les fils sous le grand tube : une attache en bas, deux en haut.','Coupe à ras pour ne pas te griffer.'],'Aucun fil ne pend près de la roue ou de la chaîne.','attache'],
+['puis à fond à droite. Pédale',['Tourne le guidon à fond à gauche, puis à fond à droite.','Fais tourner les pédales à l\'envers, à la main.'],'Aucun fil tendu, pincé ou frotté. Sinon, coupe l\'attache et redonne du mou.','regarde'],
+['verrouille-la à clé',['Glisse la batterie sur son support, jusqu\'au bout.','Verrouille-la avec sa clé.','Sur son côté se trouvent la serrure et la prise du chargeur : leur place peut être différente sur ta batterie.'],'Elle ne bouge pas.','pose'],
+['Roue arrière levée',['Garde la roue arrière en l\'air.','Allume l\'écran et fais tourner les pédales : le moteur doit aider.','Serre un frein : le moteur doit se couper.','Arrête de pédaler : le moteur doit s\'arrêter.','Fais ensuite un essai lent dans un endroit calme.'],'Le moteur n\'aide plus au-delà de 25 km/h et les écrous de roue n\'ont aucun jeu.','essaie','Fais contrôler le vélo par un vélociste, et resserre tout après 50 km.'],
+['Décroche le câble du frein avant',['Au niveau de la roue avant, serre les deux bras du frein l\'un vers l\'autre.','Sors le tuyau coudé en métal de son petit support.','Relâche : les bras s\'écartent.'],'La roue tourne, les bras écartés.','enleve'],
+['Dévisse l\'écrou droit (ou',['Dévisse l\'écrou droit de la roue avant, ou ouvre la manette de serrage rapide s\'il y en a une.','Range la rondelle.'],'Le côté droit est libre.','devisse'],
+['Puis le côté gauche',['Dévisse de la même façon le côté gauche et range la rondelle.'],'La roue n\'est plus serrée.','devisse','Avant d\'aller plus loin : demande à un vélociste si ta fourche à suspension supporte un moteur.'],
+['Sors la roue avant',['Sors la roue avant de la fourche, vers le bas.'],'L\'écart entre les deux pattes est de 100 mm, comme le moteur.','enleve'],
+['glisse la roue dans la fourche',['Monte la chambre à air et le pneu sur la roue à moteur, puis gonfle.','Glisse-la dans la fourche : fil du moteur à gauche, sortie vers le bas.','Pousse l\'axe au fond des deux pattes.'],'L\'axe touche le fond des deux pattes.','pose','Ne lime rien et ne force pas sur la fourche.'],
+['le long du fourreau de fourche',['Prends le bras de couple (à acheter en plus) : un anneau, un bras courbe et un collier en métal.','Enfile l\'anneau du bras sur les côtés plats de l\'axe, à gauche.','Tourne le bras courbe vers le haut, le long de la fourche, côté avant.','Ajoute la rondelle en C qui correspond aux côtés plats de ton axe.'],'L\'anneau n\'a aucun jeu sur l\'axe. S\'il tourne tout seul, ce n\'est pas la bonne taille.','pose','La boîte contient deux bras. Sur une roue avant, tu peux mettre le second du côté droit, de la même façon.'],
+['Passe le collier autour du fourreau',['Ouvre le collier métal : dévisse sa petite vis jusqu\'à ce que la bande se libère.','Passe la bande dans le bout arrondi du bras, puis autour du tube gauche de la fourche, sur sa partie fixe du bas.','Remets le bout de la bande sous la petite vis et fais quelques tours.'],'Le collier entoure le tube et passe dans le bras, sans gêner le frein ni la suspension.','pose'],
+['Fixe le contrôleur sur le devant',['Fixe la boîte du cerveau devant le tube de la selle, au-dessus de la batterie, avec ses sangles.','Les fils sortent vers le bas.'],'Elle ne bouge pas quand tu la pousses.','pose'],
+['Retire le phare d\'origine',['Enlève l\'ancienne lampe avant.','Garde-la avec sa vis.'],'L\'ancienne lampe est enlevée.','enleve'],
+['Pose le phare du kit',['Place la lampe du kit au même endroit.','Dirige sa lumière vers la route.'],'La lampe est en place.','pose'],
+['Serre sa vis.',['Serre la vis de la lampe.'],'La lampe ne touche pas le pneu, même quand la fourche s\'enfonce.'],
+['boîtier fixé sur le tube de selle. Trois',['Voici le contrôleur : c\'est le cerveau du vélo, il commande le moteur.','C\'est le boîtier fixé sur le tube de la selle.','Trois prises en sortent. Il finira à l\'abri dans la pochette.'],'Tu sais où il est.','regarde'],
+['derrière le fourreau gauche',['Monte le fil du moteur derrière le tube gauche de la fourche.','Fais-le ensuite passer devant le cadre.','Laisse une boucle souple sous le guidon, pour que la fourche et le guidon puissent bouger.'],'Le guidon tourne et la fourche s\'enfonce sans tirer le fil.','fil'],
+['jusqu\'à la sacoche. Ne branche',['Descends le fil sous le grand tube.','Remonte-le le long du tube de la selle jusqu\'à la pochette, près du cerveau.','Ne branche pas encore.'],'Il reste un peu de mou avant la prise.','fil'],
+['le contrôleur et les boucles',['Enroule le fil en trop en grandes boucles, sans le plier fort.','Range les trois prises, le cerveau et les boucles dans la pochette, sur le tube de la selle.','Ferme-la et serre ses deux sangles.'],'Rien ne pend et tes genoux ne touchent pas la pochette.','range'],
+['et enfonce la fourche',['Tourne le guidon à fond à gauche, puis à fond à droite.','Appuie fort sur le guidon pour enfoncer la fourche.','Fais tourner les pédales à l\'envers.'],'Aucun fil tendu, pincé ou frotté. Sinon, coupe l\'attache et redonne du mou.','regarde'],
+['Roue avant levée',['Garde la roue avant en l\'air.','Allume l\'écran et fais tourner les pédales : le moteur doit aider.','Serre un frein : le moteur doit se couper.','Arrête de pédaler : le moteur doit s\'arrêter.','Fais ensuite un essai lent dans un endroit calme.'],'Le moteur n\'aide plus au-delà de 25 km/h et les écrous de roue n\'ont aucun jeu.','essaie','Fais contrôler le vélo par un vélociste, et resserre tout après 50 km.'],
+['vis basse droite de l\'ancien',['Dévisse la vis du bas, à droite, qui tient l\'ancien porte-bagages.'],'La vis est sortie.','','Tiens toujours le garde-boue : il est tenu par les mêmes vis.'],
+['Vis basse gauche.',{sortie:['Dévisse la vis du bas, à gauche, du porte-bagages.','Retiens le porte-bagages pour qu\'il ne tombe pas.'],pose:['Mets la vis du bas, à gauche, d\'abord à la main.','Ne serre pas encore.']},''],
+['Vis haute droite.',{sortie:['Dévisse la vis du haut, à droite, du porte-bagages.'],pose:['Mets la vis du haut, à droite, d\'abord à la main.','Ne serre pas encore.']},''],
+['Vis haute gauche.',{sortie:['Dévisse la vis du haut, à gauche, du porte-bagages.'],pose:['Mets la vis du haut, à gauche.']},''],
+['Retire l\'ancien porte-bagages',['Retire l\'ancien porte-bagages, avec son antivol ou sa sacoche.'],'Le porte-bagages est enlevé et le garde-boue tient toujours.','enleve'],
+['Présente le porte-bagages du kit',['Pose le porte-bagages du kit sur le vélo : ses pieds s\'écartent de 14 à 14,5 cm.','Mets les trous de ses pieds en face des trous du cadre.'],'Il est bien à plat et ne touche pas le garde-boue.','pose'],
+['Vis basse droite, sans serrer',['Mets la vis du bas, à droite, d\'abord à la main.','Ne serre pas encore.'],'La vis est entrée d\'au moins 6 tours.'],
+['puis serre les quatre',['Mets la vis du haut, à gauche.','Serre ensuite les quatre vis.'],'Aucun jeu quand tu tires le porte-bagages sur le côté.'],
+['intégré au support de la batterie, sur le porte',['Voici le contrôleur : c\'est le cerveau du vélo, il commande le moteur.','Sur ce kit, il est au bout du support de la batterie, sur le porte-bagages (sa place exacte peut changer).','Un gros fil en descend jusqu\'aux trois prises.'],'Tu sais où il est.','regarde'],
+['jusqu\'au porte-bagages. Ne branche',['Descends le fil sous le grand tube.','Remonte-le le long du tube de la selle jusqu\'au porte-bagages.','Ne branche pas encore.'],'Il reste un peu de mou avant la prise.','fil'],
+['Glisse la batterie dans le porte-bagages',['Glisse la batterie dans le porte-bagages, jusqu\'au bout.','Verrouille-la avec sa clé.'],'Elle ne bouge pas.','pose']];
+const GESTE={visse:['VISSE','#1b7350'],devisse:['DÉVISSE','#c4560a'],pose:['METS','#1f56b3'],enleve:['ENLÈVE','#9c2410'],regarde:['REGARDE','#5b3fa8'],branche:['BRANCHE','#1f56b3'],fil:['PASSE LE FIL','#1c1c1a'],attache:['ATTACHE','#1c1c1a'],range:['RANGE','#1b7350'],essaie:['ESSAIE','#1b7350']};
+// quoi faire après un faux mouvement
+const RATE={visse:'La vis résiste dès le début ? Dévisse-la et recommence à la main : elle est de travers. Ne force jamais.',devisse:'Ça ne tourne pas ? Vérifie que tu tournes à gauche et que l\'outil entre bien à fond. Ne force pas avec un outil trop petit : tu abîmerais la tête.',
+  pose:'La pièce n\'entre pas ? Ne force pas. Enlève-la et compare avec le dessin : elle est peut-être à l\'envers.',enleve:'Ça ne vient pas ? Ne tire pas fort. Vérifie qu\'aucune vis ni aucun câble ne la retient.',
+  regarde:'Tu ne trouves pas la pièce ? Regarde le dessin. Avec deux doigts, tu peux l\'agrandir.',branche:'La prise ne rentre pas ? Sors-la, remets les flèches face à face et vérifie la couleur. Ne force jamais.',
+  fil:'Le fil est trop court ou tendu ? Ne tire pas dessus. Détache les attaches et reprends le chemin depuis le début.',attache:'Attache trop serrée ou mal placée ? Coupe l\'attache, pas le fil, et mets-en une autre.',
+  range:'La pochette ne ferme pas ? Sors tout et refais des boucles plus grandes et plus à plat.',essaie:'Quelque chose ne marche pas ? Éteins tout, enlève la batterie et revérifie les prises. Sinon, va voir un vélociste.'};
+const ACHAT='<a href="https://www.amazon.fr/dp/B0F13HBCZM" target="_blank" rel="noopener">Le modèle dessiné ici : lot de 2, sur Amazon</a><a href="https://ozo-electric.com/en/torque-arm/991342-torque-arm-collier-fourche.html" target="_blank" rel="noopener">Autre modèle à collier, chez OZO (magasin français), 25 € le 25/12/2026</a>';
+const ROLE={bras:1,serre:1,vbr:1};
+const svg=d=>`<svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const DESSIN={visse:svg('<path d="M38 24a14 14 0 1 1-5-10.7"/><path d="M34 5v9h-9"/><circle cx="24" cy="24" r="3"/>'),devisse:svg('<path d="M10 24a14 14 0 1 0 5-10.7"/><path d="M14 5v9h9"/><circle cx="24" cy="24" r="3"/>'),
+  pose:svg('<path d="M24 4v24"/><path d="M14 20l10 10 10-10"/><path d="M8 32v10h32V32"/>'),enleve:svg('<path d="M24 30V6"/><path d="M14 15l10-10 10 10"/><path d="M8 32v10h32V32"/>'),
+  regarde:svg('<path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/>'),branche:svg('<path d="M4 24h12"/><path d="M16 15h8v18h-8z"/><path d="M24 19h6M24 29h6"/><path d="M34 15h-2v18h2a9 9 0 0 0 0-18z"/><path d="M43 24h2"/>'),
+  fil:svg('<path d="M4 36c14 0 6-24 20-24s6 24 20 24"/><path d="M37 30l8 6-8 6"/>'),attache:svg('<circle cx="21" cy="27" r="14"/><path d="M30 16l12-12"/><path d="M26 8l8 8"/>'),
+  range:svg('<path d="M9 16h30v26H9z"/><path d="M16 16V9h16v7"/><path d="M16 29l6 6 11-12"/>'),essaie:svg('<circle cx="24" cy="24" r="19"/><path d="M19 15l15 9-15 9z"/>')};
+const CLE_L='<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" aria-hidden="true"><path d="M11 5v34h32"/></svg>';
+const CLE_P='<svg viewBox="0 0 48 48" width="40" height="40" fill="currentColor" aria-hidden="true"><path d="M31 3a12 12 0 0 0-11 17L5 35a5.700 5.700 0 0 0 8 8l15-15A12 12 0 0 0 45 14l-8 8-8-3-3-8 8-8z"/></svg>';
+function outil(o){ if(!o||o=='Aucun') return null; let m;
+  if(/^Les mains/.test(o)) return ['✋','Tes mains'];
+  if(/Tournevis plat/.test(o)) return ['🪛','Tournevis plat ou clé de 7 mm'];
+  if(/dynamométrique/.test(o)) return [CLE_P,'La clé qui mesure la force'+((m=o.match(/(\d+) mm/))?', embout '+m[1]:'')];
+  if(/roue libre/.test(o)) return [CLE_P,'L\'outil rond des roues dentées et la grosse clé'];
+  if(/Arrache/.test(o)) return [CLE_P,'L\'outil arrache-pédale'];
+  if(/Démonte-pneus/.test(o)) return ['🛞','Les leviers à pneu et la pompe'];
+  if(/batterie/.test(o)) return ['🔑','La clé de la batterie'];
+  if(/Colliers/.test(o)) return ['✂️',/pince/.test(o)?'Les attaches en plastique et la pince':'Les attaches et la règle'];
+  if(/Sangles/.test(o)) return ['➰','Les sangles'];
+  if((m=o.match(/^Allen (\d+)(?: (?:ou|à) (\d+))?/))) return [CLE_L,'Clé Allen (en L) de '+m[1]+(m[2]?' ou '+m[2]:'')+' mm'];
+  if((m=o.match(/(\d+) mm/))) return [CLE_P,'Clé plate de '+m[1]+' mm'];
+  return ['🧰',o] }
+const PARTIE={'Préparer':'On se prépare','Déposer la roue arrière':'On enlève la roue de derrière','Déposer la roue avant':'On enlève la roue de devant','Monter la roue moteur':'On met la roue à moteur','Capteur de pédalage':'Le petit œil des pédales','Batterie':'La batterie','Leviers de frein':'Les freins','Écran et gâchette':'L\'écran','Le cerveau du moteur':'Le cerveau','Phare':'La lampe','Changer le porte-bagages':'Le porte-bagages','Câbles : repérer':'Les fils','Câble du moteur':'Le fil du moteur','Câble du capteur':'Le fil du petit œil','Câbles du guidon':'Les fils du guidon','Câbles : ranger':'On range les fils','Essai':'On essaie !'};
+// la meilleure voix française installée sur le téléphone (choix possible dans le menu) ; Google Traduction seulement s'il n'y en a aucune
+const voix='speechSynthesis' in window, lecteur=new Audio(); let lot=0;
+const taire=()=>{lot++; lecteur.pause(); voix&&speechSynthesis.cancel()};
+const note=v=>(/natural|neural|premium|enhanced|am[ée]lior|siri/i.test(v.name+v.voiceURI)?20:0)+(/google/i.test(v.name)?8:0)+(/thomas|am[ée]lie|audrey|aur[ée]lie|marie|daniel/i.test(v.name)?5:0)+(/^fr[-_]FR/i.test(v.lang)?3:0)-(/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|jacques|eloquence|compact/i.test(v.name+v.voiceURI)?10:0);
+const lesVoix=()=>voix?speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang)).sort((a,b)=>note(b)-note(a)):[];
+const maVoix=()=>{const l=lesVoix(); return l.find(v=>v.voiceURI==lire('voix',''))||l[0]};
+lesVoix();
+const morceaux=t=>(t.replace(/\s+/g,' ').trim().match(/[^.!?:]+[.!?:]*\s*/g)||[]).reduce((r,p)=>{ if(r.length&&(r.at(-1)+p).length<=180) r[r.length-1]+=p; else r.push(p); return r},[]);   // phrases courtes : les longues lectures se coupent
+function voixWeb(m){ const n=lot; let i=0; const suite=()=>{ if(n!=lot||i>=m.length) return; lecteur.src='https://translate.google.com/translate_tts?ie=UTF-8&tl=fr&client=tw-ob&q='+encodeURIComponent(m[i++].trim()); lecteur.play().catch(()=>{})}; lecteur.onended=suite; suite() }
+function dire(t){ taire(); const m=morceaux(t), v=maVoix(); if(!voix||(!v&&speechSynthesis.getVoices().length)) return voixWeb(m);
+  for(const p of m){ const u=new SpeechSynthesisUtterance(p.trim()); u.lang='fr-FR'; u.rate=.92; if(v) u.voice=v; speechSynthesis.speak(u)} }
+function changerVoix(){ const l=lesVoix(), moi=maVoix()?.voiceURI, p=document.createElement('p'); p.textContent=l.length?'Touche une voix pour l\'écouter. La dernière touchée est gardée.':'Ce téléphone n\'a pas de voix française à proposer.';
+  const bonnes=l.filter(v=>note(v)>=0); feuille('Changer la voix',[p,...(bonnes.length?bonnes:l).slice(0,8).map(v=>gros(v.name+(v.voiceURI==moi?' ✓':''),()=>{ecrire('voix',v.voiceURI); changerVoix(); dire('Bonjour. Voici ma voix. Clé plate de quinze millimètres.')},v.voiceURI==moi?'plein':'')), gros('Revenir à l\'étape',fermer,'plein')]) }
+function fiche(x){ let r=null; for(const f of FICHES) if(x.t.includes(f[0])&&(!r||f[0].length>r[0].length)) r=f; return r}
+function enfant(){ const x=ST[cur], f=fiche(x); taire(); if(!f) return;   // étape sans fiche : on garde le texte complet
+  const g=parts[x.p], sc=g?.userData.sc, vis=!!sc&&!x.still, sorti=isOut(x), geste=f[3]||(vis?(sorti?'devisse':'visse'):sorti?'enleve':'pose'), [mot,coul]=GESTE[geste], o=outil(x.o), force=!sorti&&!x.still&&TQ[x.p];
+  const gestes=Array.isArray(f[1])?f[1]:f[1][sorti?'sortie':'pose'], sens=vis&&(geste=='visse'||geste=='devisse')?(geste=='visse'?'Pour visser, tourne vers la droite : le sens des aiguilles d\'une montre, en regardant la tête.':'Pour dévisser, tourne vers la gauche : le sens inverse des aiguilles d\'une montre, en regardant la tête.'):'';
+  const serre=force?'Serre à '+TQ[x.p].replace(', sans écraser','')+', avec la clé qui mesure la force. Si tu n\'en as pas, serre fermement sans forcer.':'';
+  const sp=specs(x).replace(/<dt>(Serrage|Sens)<\/dt><dd>.*?<\/dd>/g,''), rate=RATE[geste];
+  $('step').innerHTML=`<small>${PARTIE[x.sec]||x.sec}</small>
+<div class="geste" style="color:${coul}">${DESSIN[geste]}<b>${mot}</b></div>
+${o?`<div class="kit-outil"><i>${o[0]}</i><span>${o[1]}</span></div>`:''}
+${vis?'<div class="rond"><b>👉 C\'est ici</b><span>Regarde le rond orange sur le dessin.</span></div>':''}
+<button type="button" class="ecoute" aria-label="Écouter la consigne">🔊 <span>Écouter</span></button>
+${ROLE[x.p]?'<div class="role"><b>À quoi ça sert ?</b><p>Le moteur tourne autour de son axe. Quand il pousse, il essaie aussi de faire tourner l\'axe. Le bras de couple le retient : sans lui, l\'axe peut tourner, arracher le fil du moteur et casser le vélo, jusqu\'à faire sortir la roue.</p></div>':''}
+<h4>Comment faire</h4><ol class="etapes">${gestes.map(l=>`<li>${l}</li>`).join('')}</ol>
+${sens?`<div class="sens"><i>${geste=='visse'?'↻':'↺'}</i><span>${sens}</span></div>`:''}
+${serre?`<div class="fort"><i>💪</i><span>${serre}</span></div>`:''}
+${f[4]?`<div class="gare"><i>⚠️</i><span><b>Attention.</b> ${f[4]}</span></div>`:''}
+${f[2]?`<div class="bon"><i>✅</i><span><b>C'est bon quand :</b> ${f[2]}</span></div>`:''}
+<h4>Si ça ne va pas</h4><div class="rate"><p>${rate}</p><p>Tu t'es trompé d'étape ? Touche <b>« Retour »</b>. Le dessin a bougé ? Touche <b>« Recadrer »</b>.</p></div>
+${sp?`<h4>La pièce et la vis</h4>${sp}`:''}
+${x.p=='bras'?`<h4>Où l'acheter</h4><div class="achat">${ACHAT}<p>Avant de commander, demande au vendeur du moteur la taille de son axe (souvent 12 ou 14 mm).</p></div>`:''}`;
+  const s=$('step'), b=s.querySelector('.ecoute'); b.onclick=()=>dire([mot.toLowerCase()+'.',o?'Il te faut : '+o[1]+'.':'',vis?'C\'est ici : regarde le rond orange.':'',ROLE[x.p]?'À quoi ça sert. Le bras de couple empêche l\'axe du moteur de tourner.':'',...gestes,sens,serre,f[4]?'Attention. '+f[4]:'',f[2]?'C\'est bon quand : '+f[2]:'','Si ça ne va pas. '+rate].filter(Boolean).join(' ').replace(/N·m/g,'newtons-mètres').replace(/(\d) mm/g,'$1 millimètres').replace(/↻|↺|[«»]/g,'')); suite() }
+const carteDetaillee=card; card=function(){ carteDetaillee(); if(simple()){ enfant(); $('next').textContent=cur==ST.length-1?'Fini ✓':'C\'est fait ▶' } else { taire(); $('next').textContent='Suivant ▶' } };
+addEventListener('pagehide',taire);
+if(simple()) $('a-kit').textContent=OFF[OF].n;
+window.dbg.lecteur=lecteur; window.dbg.fiches=()=>ST.filter(x=>!fiche(x)).map(x=>x.t);
 </script>
 </body></html>
