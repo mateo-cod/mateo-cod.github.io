@@ -337,7 +337,7 @@ function dFrein(g,c,out,sz,rear){const noir=P(0x17181a,{roughness:.38,metalness:
     for(let k=0;k<3;k++) ring(g,7-k*.4,.9,steel(),at(0,-28,32+k*2.2));
     plane(g,36,8,txt('CSTAR','#c9ced4',256,56,44),at(0,14,44.7),PI/2,z<0);
     rod(g,at(0,56,35),at(0,56,45),9,steel())}
-  tube(g,[c.clone().add(V(0,56,-39)),c.clone().add(V(out*.5,74,-22)),c.clone().add(V(out,86,0))],3,steel(),30);
+  rod(g,c.clone().add(V(0,56,-39)),c.clone().add(V(0,56,39)),3,steel());
   tube(g,[c.clone().add(V(out,86,0)),c.clone().add(V(out*.65,79,17)),c.clone().add(V(out*.2,64,32)),c.clone().add(V(0,56,39))],6,alu(),30);
   turned(g,c.clone().add(V(0,56,22)),c.clone().add(V(0,56,38)),[[0,2],[.15,4],[.3,3],[.45,5],[.6,3.5],[.75,6],[1,5]],black())}
 
@@ -466,13 +466,25 @@ function build(){
   const grip=z=>{const a=Math.abs(z), t=Math.min(1,a/150); return bar.clone().add(V(a<150?-110.4*a*a/90000:-27.6-.368*(a-150),34*t*t*(3-2*t),z))};
   tube(po,[-305,-240,-160,-80,0,80,160,240,305].map(grip),23,gloss(),100);
   for(const z of [-1,1]){const po=part('grip'+(z>0?'D':'G'),'Poignée et manette RevoShift '+(z>0?'droite':'gauche'),[0,0,z*320]); tube(po,[grip(z*215),grip(z*260),grip(z*318)],34,rubber()); rod(po,grip(z*190),grip(z*214),40,black()); rod(po,grip(z*196),grip(z*208),42,P(0x6f757c,{metalness:.6})); {const sg=new T.Group(), o=grip(z*183), l=grip(z*200).distanceTo(o)/17; dManette(sg,k=>o.clone().add(V(0,0,(k-z*183)*l)),z); pivoter(sg,o,biais(grip,z*183)); po.add(sg)}}
-  for(const z of [-1,1]) plane(po,52,13,txt('ZOOM'),grip(z*112).add(V(0,12.2)),0).quaternion.copy(biais(grip,z*112)).multiply(new T.Quaternion().setFromEuler(new T.Euler(-PI/2,0,z>0?-PI/2:PI/2)));
-    const bell=part('sonnette','Sonnette'); add(bell,new T.SphereGeometry(24,24,12,0,PI*2,0,PI/2),gloss(),grip(-148).add(V(-6,16))); rod(bell,grip(-148).add(V(-6,8)),grip(-148).add(V(-6,16.5)),20,gloss());
+  { const q=biais(grip,-52), pz=plane(po,44,11,txt('ZOOM'),grip(-52).add(V(12,0,0).applyQuaternion(q)),0); pz.quaternion.copy(q).multiply(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,-1),V(0,1,0),V(1,0,0)))); }
+    const bell=part('sonnette','Sonnette'), c0=grip(-102), sg=new T.Group(), at=(y,x=0)=>c0.clone().add(V(x,y,0));
+    rod(sg,c0.clone().add(V(0,0,-6)),c0.clone().add(V(0,0,6)),29,black()); rod(sg,at(12),at(20),12,black());
+    rod(sg,at(19),at(23),52,chrome()); rod(sg,at(23),at(36),50,gloss(),45); rod(sg,at(36),at(39),26,black()); rod(sg,at(39),at(41.5),10,chrome());
+    bx(sg,20,5,9,black(),at(22,-31),0,2); ball(sg,at(22,-41),10,black()); pivoter(sg,c0,biais(grip,-102)); bell.add(sg);
   const cp=part('compteur','Compteur d\'origine'); bx(cp,42,14,52,P(0xf1f2f2,{roughness:.2,clearcoat:1}),sh.clone().add(V(22,52)),.35,6); const sc=plane(cp,30,36,label('12.4','#122','#b9c9bd',128,160,46),sh.clone().add(V(19.4,59.4))); sc.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(Math.cos(.35),Math.sin(.35),0),V(-Math.sin(.35),Math.cos(.35),0)));
-  for(const [z,end] of [[-1,K.frc.clone().add(V(0,56,40))],[1,K.rrc.clone().add(V(0,56,40))]]) tube(part('cables0','Câbles de frein et de vitesses'),[grip(z*185).add(V(30,0)),bar.clone().add(V(110,6,z*80)),ht.clone().add(V(48,-12,z*22)),z<0?end.clone().add(V(-28,90,-5)):ttH.clone().add(V(-60,-14,26)),z<0?end:ttS.clone().add(V(40,6,22)),...(z>0?[end]:[])],6.5,black());
+  { const c0=part('cables0','Câbles de frein et de vitesses'), gaine=pts=>tube(c0,pts,5.5,black(),140);
+    // sortie de la molette de réglage d'un levier de frein (côté z = ±1)
+    const molette=(z,k)=>grip(z*166).add(V(26+16*k,-3*k,-z*(8+4*k)).applyQuaternion(biais(grip,z*166)));
+    for(const z of [-1,1]){ const F=z<0, c=F?K.frc:K.rrc, out=F?24:20, N=c.clone().add(V(out,86,0)), n=(x,y,w)=>N.clone().add(V(x,y,w));   // N : entrée du coude du frein V
+      gaine([molette(z,.8),molette(z,1.9),bar.clone().add(V(108,0,z*84)),
+        ...(F?[ht.clone().add(V(61,-25,-40)),n(-26,79,-34),n(11,10,-27)]:[ht.clone().add(V(54,-16,30)),ttH.clone().add(V(-44,2,27)),ttS.clone().add(V(34,14,25)),n(47,40,24),n(17,20,8)]),N]);
+      // vitesses : de la poignée tournante au dérailleur, par le dessous du tube incliné et du pédalier
+      const M=grip(z*180).add(V(14,-10)), L=ht.distanceTo(BB), B=(x,y,w)=>BB.clone().add(V(x,y,w)), pied=[M,M.clone().add(V(30,-24,-z*9)),bar.clone().add(V(88,-30,z*62)),ht.clone().add(V(52,-52,z*30)),along(L-120,-14,z*31),along(250,-18,z*31)];
+      gaine(F?[...pied,B(53,27,-30),B(11,-33,-18),B(-27,-32,10),B(-39,-11,41),B(-55,51,40),B(-51,107,37),onS(152).add(V(8,6,35))]
+             :[...pied,along(70,-22,26),B(4,-31,17),B(-57,-23,40),V(220,-60,60),V(56,-14,82),V(16,10,82),V(-12,17,78),V(-30,2,76)]); } }
   // freins V
   const brake=(id,name,c,out,sz)=>dFrein(part(id,name),c,out,sz);
-  brake('frav','Frein V avant',K.frc,24,62); brake('frar','Frein V arrière',K.rrc,-20,44);
+  brake('frav','Frein V avant',K.frc,24,62); brake('frar','Frein V arrière',K.rrc,20,44);
   // ---------- garde-boue ----------
   const ft=tex(canvas(512,64,(g,w,h)=>{g.fillStyle='#d9dcdd';g.fillRect(0,0,w,h); g.fillStyle='#8d9296'; g.fillRect(0,12,w,40); g.fillStyle='#c3c7ca'; for(let x=0;x<w;x+=5)for(let y=14;y<50;y+=5) g.fillRect(x+((y/5)%2)*2.5,y,2.5,2.5)})); ft.wrapS=T.RepeatWrapping; ft.repeat.x=4;
   const fender=(id,name,c,a0,a1,ex)=>{const g=part(id,name,ex), pos=[],uv=[],idx=[], N=80,M=10; for(let i=0;i<=N;i++){const a=a0+(a1-a0)*i/N; for(let j=0;j<=M;j++){const k=j/M*2-1, r=rad+17-k*k*13; pos.push(c.x+Math.cos(a)*r,c.y+Math.sin(a)*r,k*29); uv.push(i/N,j/M)}} for(let i=0;i<N;i++)for(let j=0;j<M;j++){const x=i*(M+1)+j,y=x+M+1; idx.push(x,y,x+1,y,y+1,x+1)} const q=new T.BufferGeometry(); q.setAttribute('position',new T.Float32BufferAttribute(pos,3)); q.setAttribute('uv',new T.Float32BufferAttribute(uv,2)); q.setIndex(idx); q.computeVertexNormals(); add(g,q,P(0xffffff,{map:ft,metalness:.45,roughness:.35}));
@@ -498,7 +510,9 @@ function hailong(g,c,ang,off){ // batterie 368 x 107 x 90 mm
   const geo=new T.ExtrudeGeometry(s,{depth:66,bevelEnabled:true,bevelSize:11,bevelThickness:12,bevelOffset:-11,bevelSegments:6,curveSegments:24}); geo.translate(0,0,-33);
   const m=add(g,geo,P(0x121316,{roughness:.32,clearcoat:.7}),c); m.rotation.z=ang;
   const n=V(-Math.sin(ang),Math.cos(ang)), t=label('YOSE POWER','#d8dadd',null); for(const z of [46,-46]) plane(g,150,28,t,c.clone().addScaledVector(n,48).setZ(z),ang,z<0).rotation.z=z<0?-ang:ang;
-  const e=V(Math.cos(ang),Math.sin(ang)); rod(g,c.clone().addScaledVector(n,40).addScaledVector(e,184),c.clone().addScaledVector(n,40).addScaledVector(e,196),22,chrome()); rod(g,c.clone().addScaledVector(n,40).addScaledVector(e,196),c.clone().addScaledVector(n,40).addScaledVector(e,200),9,black())}
+  const e=V(Math.cos(ang),Math.sin(ang)), q=(k,h,z)=>c.clone().addScaledVector(e,k).addScaledVector(n,h).setZ(z), nom=(t,k,h)=>plane(g,44,11,label(t,'#ffffff',null,384,96,70),q(k,h,46.6),ang);
+  rod(g,q(-128,48,43),q(-128,48,45.6),19,chrome()); bx(g,3,11,1,black(),q(-128,48,46),ang); nom('SERRURE',-128,28);
+  rod(g,q(120,48,43),q(120,48,45.6),19,rubber()); rod(g,q(120,48,45.6),q(120,48,46.4),8,black()); nom('CHARGE',120,28) }
 
 function buildKit(q){
   const {A,F,BB,wb,rad,st,u,n,ang,along,onS,crown,sh,bar,grip,ht,dtH,ry}=q, front=OF>0;
@@ -524,15 +538,15 @@ function buildKit(q){
   const se=part('capteur','Capteur de pédalage',[0,110,-300]); bx(se,18,26,8,gloss(),BB.clone().add(V(16,26,-46)),-.55,4);
   screw('vps','Vis sans tête du disque',BB.clone().add(V(0,-22,-45.5)),[0,-1,0],4,7);
   // batterie
-  if(OF<2){ const mid=309, base=along(mid,46);
-    const ra=part('rail','Support de batterie (388 mm)',[n.x*130,n.y*130,0]); bx(ra,388,14,54,black(),along(274,31),ang,5); for(const l of [100,164]) rod(ra,along(l,37),along(l,38.5),12,steel());
-    if(OF==0){bx(ra,140,14,66,gloss(),along(150,31),ang,6); plane(ra,86,11,label('CONTRÔLEUR 36V 15A','#ddd',null,512,70,36),along(132,31,33.5),ang)}
+  if(OF<2){ const mid=309, base=along(OF==0?332:mid,OF==0?69:46);
+    const ra=part('rail','Support de batterie (388 mm)',[n.x*130,n.y*130,0]); bx(ra,388,14,54,black(),along(274,31),ang,5); for(const l of [100,164]) {rod(ra,along(l,37),along(l,38.5),12,steel()); rod(ra,along(l,38.5),along(l,38.9),7,black())}
     hailong(part('batterie','Batterie 36 V 18 Ah, 368 × 90 × 107 mm',[n.x*330,n.y*330,0]),base,ang,39);
+    
     screw('vr1','Vis du support, bossage du bas',along(100,38),[n.x,n.y,0],5,14); screw('vr2','Vis du support, bossage du haut',along(164,38),[n.x,n.y,0],5,14);
-    if(OF==1){const ct=part('ctrl','Contrôleur dans sa sacoche',[-200,80,0]); bx(ct,130,75,62,P(0x1c1e22,{roughness:.95,sheen:.6}),onS(320).add(V(45,14)),SAng,16); plane(ct,90,18,label('CONTRÔLEUR','#bbb',null),onS(320).add(V(45,14,33)),SAng)} }
+  }
   else{ // porte-bagages batterie 443 x 156 mm, batterie 382 x 130 x 68 mm
     const rk=part('pb2','Porte-bagages du kit, 443 × 156 mm',[-120,300,0]), m=P(0x1a1b1e,{metalness:.55,roughness:.4}), x0=-245, x1=198;
-    for(const z of [-71,71]){rod(rk,V(x0,ry,z),V(x1,ry,z),13,m); rod(rk,V(x0+10,ry-70,z),V(x1-20,ry-70,z),11,m); for(const x of [x0+10,-120,10,x1-20]) rod(rk,V(x,ry-70,z),V(x,ry,z),9,m); rod(rk,V(-10,34,z*1.28),V(-160,ry-70,z),12,m); rod(rk,V(-10,34,z*1.28),V(0,ry-70,z),12,m); rod(rk,V(-10,34,z*1.28),V(120,ry-70,z),10,m); rod(rk,V(x1-20,ry-70,z),onS(st-55).setZ(z*.28),9,m)}
+    for(const z of [-71,71]){rod(rk,V(x0,ry,z),V(x1,ry,z),13,m); rod(rk,V(x0+10,ry-70,z),V(x1-20,ry-70,z),11,m); for(const x of [x0+10,-120,10,x1-48]) rod(rk,V(x,ry-70,z),V(x,ry,z),9,m); rod(rk,V(-10,34,z*1.28),V(-160,ry-70,z),12,m); rod(rk,V(-10,34,z*1.28),V(0,ry-70,z),12,m); rod(rk,V(-10,34,z*1.28),V(120,ry-70,z),10,m); rod(rk,V(x1-20,ry-70,z),onS(st-55).setZ(z*.28),9,m)}
     for(let x=x0;x<=x1;x+=x1/198*63) rod(rk,V(x,ry,-71),V(x,ry,71),9,m);
     const b=part('batterie','Batterie 36 V 13 Ah, 382 × 130 × 68 mm',[-460,230,0]); bx(b,382,68,130,P(0x121316,{roughness:.35,clearcoat:.6}),V(-35,ry-37),0,14); bx(b,18,42,104,red(),V(x0+14,ry-37),0,8); for(const z of [66.5,-66.5]) plane(b,170,32,label('YOSE POWER','#d8dadd',null),V(-30,ry-37,z),0,z<0)}
   // phare du kit
@@ -544,55 +558,70 @@ function buildKit(q){
   lever('oldD','Ancien levier droit',1,alu(),false); lever('oldG','Ancien levier gauche',-1,alu(),false); lever('levD','Levier droit à coupure',1,black(),true); lever('levG','Levier gauche à coupure',-1,black(),true);
   parts.oldDv.userData.ex.set(40,200,80); parts.oldGv.userData.ex.set(40,200,-80);
   // écran, gâchette
-  const col=OF==2, sn=part('ecran',col?'Écran couleur M500':OF?'Écran KD21C':'Écran C500',[0,240,0]), zc=-80, gp=grip(zc), W=col?70:88, H=col?48:58;
+  const col=OF==2, sn=part('ecran',col?'Écran couleur M500':OF?'Écran KD21C':'Écran C500',[0,240,0]), zc=75, gp=grip(zc), W=col?70:88, H=col?48:58;
   const ck=add(sn,new T.TorusGeometry(13.5,3.2,10,36),gloss(),gp); ck.quaternion.copy(biais(grip,zc)); const hb=new T.Group(); hb.position.copy(gp).add(V(2,30,0)); hb.rotation.z=.55; sn.add(hb);
   bx(hb,H,20,W,gloss(),V(0,0,0),0,7); rod(sn,gp.clone().add(V(0,12,0)),gp.clone().add(V(2,24,0)),12,gloss());
   const ec=tex(canvas(440,290,g=>{g.fillStyle=col?'#0b0d10':'#b9cdbd';g.fillRect(0,0,440,290); g.fillStyle=col?'#fff':'#12231a'; g.textAlign='center'; g.font='bold 130px Arial'; g.fillText('18.4',215,170); g.font='bold 34px Arial'; g.fillText('km/h',375,170); g.fillText('AIDE 2',90,48); g.fillText('250 W',360,48); for(let i=0;i<5;i++){g.fillStyle=i<4?(col?'#7ddc3a':'#12231a'):'#7778'; g.fillRect(30+i*78,230,66,26)}}));
   const pm=add(hb,new T.PlaneGeometry(W-12,H-12),new T.MeshBasicMaterial({map:ec,toneMapped:false}),V(0,10.6,0)); pm.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)));
   for(const z of [-1,1]) ball(hb,V(-H/2+8,8,z*(W/2-3)),6,P(0x33363b));
-  screw('vec','Vis du collier d\'écran',grip(-80).add(V(-17,0)),[-1,0,0],4,10);
-  const th=part('gachette','Gâchette (aide à la marche)',[0,200,-160]), tp=grip(-148); rod(th,grip(-156),grip(-140),38,black()); bx(th,14,9,22,gloss(),tp.clone().add(V(-24,-6)),.3,3);
+  screw('vec','Vis du collier d\'écran',grip(75).add(V(-17,0)),[-1,0,0],4,10);
+  const th=part('gachette','Gâchette (aide à la marche)',[0,200,-160]), tp=grip(-138); rod(th,grip(-146),grip(-130),38,black()); bx(th,14,9,22,gloss(),tp.clone().add(V(-24,-6)),.3,3);
   // câbles
+  { const nom='Contrôleur (le cerveau du vélo)', coque=()=>P(0x3b4252,{roughness:.45,clearcoat:.5}), ecrit=label('CONTRÔLEUR','#ffffff',null,512,90,70), sous=label('le cerveau','#ffd257',null,512,90,62);
+    const faces=(g,p,a,l,dz)=>{for(const k of [1,-1]){const u=V(Math.cos(a),Math.sin(a)), nu=V(-Math.sin(a),Math.cos(a)); plane(g,l,l*.18,ecrit,p.clone().addScaledVector(nu,l*.09).setZ(k*dz),a,k<0); plane(g,l,l*.18,sous,p.clone().addScaledVector(nu,-l*.09).setZ(k*dz),a,k<0)}};
+    if(OF==0){const g=part('ctrl',nom,[n.x*130,n.y*130,0]); bx(g,270,24,70,coque(),along(326,50),ang,6); faces(g,along(326,50),ang,82,35.6)}
+    else if(OF==1){const g=part('ctrl',nom,[-200,80,0]), p=onS(387).add(V(45,14)); bx(g,72,44,66,coque(),p,SAng,10); faces(g,p.clone().add(V(2,-6)),SAng-Math.PI,62,33.6)}
+    else {const g=part('ctrl',nom,[-120,300,0]), p=V(186,ry-38,0); bx(g,54,58,104,coque(),p,0,7); faces(g,p,0,50,52.6)} }
   // ---------- câbles : un tronçon par étape, prises et colliers ----------
   { const onH=y=>V(wb-48-y/Math.tan(70*Math.PI/180),y), hub=c.clone().setZ(front?-58:-92), sa=V(-Math.cos(72*Math.PI/180),Math.sin(72*Math.PI/180)), D=sa.clone().negate(), noir=()=>P(0x0d0e10,{roughness:.35});
-  const plus=(p,x,y,z=0)=>p.clone().add(V(x,y,z)), Q=onS(320).add(V(45,14)), X=V(1,0,0);
-  const PM=OF==0?along(215,12,38):OF==1?plus(Q,D.x*70,D.y*70,-20):V(165,ry-58,58), PP=OF==0?along(215,34,38):OF==1?plus(Q,D.x*70,D.y*70,0):V(165,ry-40,58), PE=OF==0?along(300,24,40):OF==1?plus(Q,D.x*70,D.y*70,20):V(165,ry-22,58);
-  const axM=OF==0?u.clone().negate():OF==1?D:X, axE=OF==0?u.clone():axM, fin=(p,ax,k)=>p.clone().addScaledVector(ax,k);
+  const plus=(p,x,y,z=0)=>p.clone().add(V(x,y,z)), O=V(45,14), S=(l,z=0,d=0)=>onS(l).add(V(45+d,14,z));
+  // les trois prises : devant le tube de selle, là où la sacoche viendra se fermer
+  const PM=S(340,-16), PP=S(340,0), PE=S(340,16), axM=D, axE=D, fin=(p,ax,k)=>p.clone().addScaledVector(ax,k);
   const cable=(id,name,pts)=>{const g=part(id,name,[0,0,200]); tube(g,pts,6.5,noir(),120); return g};
   const corps=(g,p,ax,coul,d=14,len=22)=>{rod(g,p,fin(p,ax,len),d,noir()); rod(g,fin(p,ax,len*.2),fin(p,ax,len*.45),d+1.8,P(coul,{roughness:.4})); bx(g,7,3,1.5,P(0xffffff,{roughness:.6}),fin(p,ax,len*.72).add(V(0,0,d/2+.4)),Math.atan2(ax.y,ax.x))};
   const PRISES=[['fM','Prise du moteur',PM,axM,0x1f9d4d],['fP','Prise du capteur',PP,axM,0xf2c200],['fE','Prise du faisceau',PE,axE,0x1e6fe0]];
   const pr=part('prises','Prises du contrôleur');
-  if(OF==2) bx(pr,92,58,52,P(0x1c1e22,{roughness:.6}),V(119,ry-40,46),0,6);
-  for(const [id,name,p,ax,coul] of PRISES){ corps(pr,p,ax,coul,15,20); tube(pr,[fin(p,ax,-22),fin(p,ax,-10),p],5,noir(),20);
+  // montée le long du tube de selle : devant lui, le bas de la batterie prend toute la place
+  const monte=(p,z)=>[...(z>0?[onS(100).add(V(8,0,25)),onS(152).add(V(26,9,26)),onS(196).add(V(25,8,23))]:[onS(100).add(V(5,0,-23)),onS(188).add(V(11,3,-23))]),S(228,z*19,-17),fin(p,axM,100),fin(p,axM,72)];
+  // gaine qui relie le contrôleur (le cerveau) à ses trois prises
+  tube(pr,OF==0?[along(194,50,30),along(150,50,58),S(232,56,-6),S(300,34,-4),S(352,14),S(352,0)]
+    :OF==2?[V(204,ry-48,38),V(236,ry-58,42),onS(428).add(V(4,2,27)),onS(408).add(V(30,9,26)),S(385,14),S(352,0)]
+    :[S(364,0),S(352,0)],9,noir(),60);
+  for(const [id,name,p,ax,coul] of PRISES){ corps(pr,p,ax,coul,15,20); tube(pr,[S(352,0),fin(p,ax,-10),p],5,noir(),20);
     const f=part(id,name,[ax.x*35,ax.y*35,ax.z*35]); f.userData.near=300; corps(f,fin(p,ax,40),ax.clone().negate(),coul,15,20); tube(f,[fin(p,ax,40),fin(p,ax,58),fin(p,ax,76)],6.5,noir(),20) }
   // moteur
   const b0=plus(hub,0,0);
-  if(!front){ const m1=V(112,-30,-74), m2=V(BB.x-14,BB.y-32,-30);
+  if(!front){ const m1=V(112,-30,-74), m2=V(BB.x-14,BB.y-40,-34);
     cable('cM1','Câble moteur : sortie de roue',[b0,V(16,-34,-96),V(55,-40,-84),m1]);
     cable('cM2','Câble moteur : sous la base arrière',[m1,V(BB.x-130,BB.y+1,-53),V(BB.x-45,BB.y-24,-34),m2]);
-    cable('cM3','Câble moteur : jusqu\'au contrôleur',[m2,along(30,-31,-18),along(40,-30,2),along(62,-14,30),along(105,6,38),fin(PM,axM,72)]) }
+    cable('cM3','Câble moteur : jusqu\'au contrôleur',[m2,V(BB.x+6,BB.y-36,-40),V(BB.x+30,BB.y-4,-42),onS(72).add(V(12,2,-36)),...monte(PM,-1)]) }
   else { const m1=K.mm(110).setZ(-88), m2=onH(490).add(V(-6,0,-31));
     cable('cM1','Câble moteur : sortie de roue',[b0,plus(hub,8,-32,-18),plus(hub,-12,-20,-32),m1]);
-    cable('cM2','Câble moteur : le long de la fourche',[m1,K.mm(230).setZ(-90),K.mm(330).setZ(-93),plus(crown,-16,16,-82),plus(crown,-8,58,-48),m2]);
-    cable('cM3','Câble moteur : jusqu\'au contrôleur',OF==1?[m2,along(520,-28,-22),along(260,-28,-24),along(80,-20,-30),onS(100).add(V(24,0,-30)),fin(PM,axM,100),fin(PM,axM,72)]:[m2,along(520,-28,-22),along(260,-28,-24),along(90,-10,-30),onS(100).add(V(-8,0,-26)),onS(st-60).add(V(-14,0,-24)),fin(PM,axM,100),fin(PM,axM,72)]) }
+    cable('cM2','Câble moteur : le long de la fourche',[m1,K.mm(230).setZ(-90),K.mm(330).setZ(-103),plus(crown,-16,16,-102),plus(crown,-8,62,-62),m2]);
+    cable('cM3','Câble moteur : jusqu\'au contrôleur',[m2,along(520,-28,-22),along(260,-28,-24),along(80,-22,-32),V(BB.x+30,BB.y+4,-40),onS(72).add(V(12,2,-34)),...monte(PM,-1)]) }
   // capteur
   const s0=plus(BB,18,34,-46);
-  cable('cP1','Câble du capteur de pédalage',OF==0?[s0,along(52,14,-40),along(76,34,-28),along(94,42,0),along(114,40,28),fin(PP,axM,72)]
-    :OF==1?[s0,plus(BB,6,88,-32),fin(PP,axM,100),fin(PP,axM,72)]
-    :[s0,plus(BB,0,86,-30),onS(200).add(V(8,0,-22)),onS(st-60).add(V(-10,0,-18)),fin(PP,axM,100),fin(PP,axM,72)]);
+  cable('cP1','Câble du capteur de pédalage',[s0,plus(BB,-6,62,-37),...monte(PP,-1)]);
   // avant du vélo : boîtier de raccordement, écran, leviers, gâchette
   const J=plus(ht,52,24,0), bo=part('boite','Raccord du faisceau avant'); bx(bo,18,18,40,gloss(),J,0,4);
   const branche=(id,name,pts,z,coul)=>{const bout=plus(J,0,26,z), g=cable(id,name,[...pts,bout]); corps(g,plus(J,0,8,z),V(0,1,0),coul,10,18); g.userData.near=520};
-  const zg=-80, ge=grip(zg);
-  branche('cD','Câble de l\'écran',[plus(ge,12,26,0),plus(ge,36,22,34),plus(bar,32,8,-46),plus(J,8,42,-18)],-14,0x1f9d4d);
-  branche('cLD','Câble du levier droit',[plus(grip(166),26,-4),plus(grip(138),46,-16),plus(bar,50,-14,62),plus(J,14,36,20)],12,0xc4121a);
-  branche('cLG','Câble du levier gauche',[plus(grip(-166),26,-4),plus(grip(-138),46,-16),plus(bar,52,-26,-62),plus(J,18,32,-6)],3,0xc4121a);
-  if(OF!=1) branche('cTh','Câble de la gâchette',[plus(grip(-148),-22,-8),plus(grip(-118),0,-34),plus(bar,26,-38,-56),plus(J,4,40,-12)],-5,0xeeeeee);
-  const h1=plus(J,0,-10,0), h2=onH(568).add(V(20,0,24)), h3=onH(500).add(V(16,0,26));
-  cable('cE1','Faisceau avant : descendre le cadre',OF==0?[h1,h2,h3,along(560,-28,14),along(450,-27,18),along(412,-4,34),along(394,19,40),fin(PE,axE,72)]
-    :OF==1?[h1,h2,h3,along(520,-28,20),along(260,-28,24),along(80,-18,30),onS(100).add(V(22,0,28)),fin(PE,axE,100),fin(PE,axE,72)]
-    :[h1,h2,h3,along(520,-28,20),along(260,-28,26),along(90,-8,30),onS(100).add(V(-6,0,26)),onS(st-60).add(V(-12,0,24)),fin(PE,axE,100),fin(PE,axE,72)]);
-  parts.cE1.userData.near=OF==0?1500:2000;
+  const zg=75, ge=grip(zg);
+  branche('cD','Câble de l\'écran',[plus(ge,12,26,0),plus(ge,36,22,-30),plus(bar,32,8,34),plus(J,8,42,18)],12,0x1f9d4d);
+  branche('cLD','Câble du levier droit',[grip(166).add(V(18,-14,0).applyQuaternion(biais(grip,166))),plus(grip(152),40,-30),plus(grip(134),46,-22),plus(bar,50,-14,62),plus(J,14,36,20)],4,0xc4121a);
+  branche('cLG','Câble du levier gauche',[grip(-166).add(V(18,-14,0).applyQuaternion(biais(grip,-166))),plus(grip(-152),40,-30),plus(grip(-134),46,-22),plus(bar,52,-26,-62),plus(J,18,32,-6)],-12,0xc4121a);
+  if(OF!=1) branche('cTh','Câble de la gâchette',[plus(grip(-138),-22,-8),plus(grip(-112),0,-34),plus(bar,26,-38,-56),plus(J,4,40,-12)],-4,0xeeeeee);
+  const h1=plus(J,0,-10,0), h2=onH(568).add(V(20,0,24)), h3=onH(500).add(V(16,0,34));
+  cable('cE1','Faisceau avant : descendre le cadre',[h1,h2,h3,along(520,-31,29),along(260,-30,26),along(80,-22,32),V(BB.x+30,BB.y+4,40),onS(72).add(V(12,2,34)),...monte(PE,1)]);
+  parts.cE1.userData.near=2000;
+  // rangement : la sacoche fournie, prises et surplus de câble dedans
+  { const sc=part('sacoche','Sacoche de rangement (fournie avec le kit)',[260,60,0]), toile=P(0x23262c,{roughness:.95,transparent:true,opacity:.34,depthWrite:false}), sa2=Math.PI/2+Math.atan2(sa.y,sa.x)-Math.PI/2;
+    const axe=Math.atan2(sa.y,sa.x), lg=OF==1?216:196, mil=onS(322).add(V(45,14,0)), haut=OF==1?424:412, et=OF==1?onS(285).add(V(45,14,0)):mil;
+    bx(sc,lg,56,82,toile,mil,axe,12);
+    bx(sc,30,58,86,P(0x14161a,{roughness:.9}),onS(haut).add(V(45,14,0)),axe,8);
+    for(const l of [240,405]){const t=add(sc,new T.TorusGeometry(21,3.2,8,40),black(),onS(l)); t.quaternion.setFromUnitVectors(V(0,0,1),sa); bx(sc,14,26,88,black(),onS(l).add(V(17,5.6,0)),axe,2)}
+    for(const [l,z] of [[262,-26],[262,26]]){const t=add(sc,new T.TorusGeometry(17,3,8,40),noir(),S(l,z,-10))}
+    plane(sc,110,22,label('SACOCHE','#f4f5f6',null),et.clone().add(V(0,0,42.5)),axe-Math.PI);
+    plane(sc,110,22,label('SACOCHE','#f4f5f6',null),et.clone().add(V(0,0,-42.5)),axe-Math.PI,true); }
   // colliers
   const lien=(g,p,dir,r)=>{const t=add(g,new T.TorusGeometry(r,2.2,8,44),black(),p); t.quaternion.setFromUnitVectors(V(0,0,1),dir.clone().normalize()); const tete=p.clone().add(V(-dir.y,dir.x,0).normalize().multiplyScalar(-r)); bx(g,7,7,5,black(),tete,Math.atan2(dir.y,dir.x),1)};
   const c0=part('col0',front?'Colliers sur la fourche':'Colliers sur la base arrière',[0,0,-160]); c0.userData.near=420;
@@ -648,16 +677,16 @@ function steps(){
   s('vmG','Revisse la vis de manivelle (souvent 35 à 45 N·m).','Clé dynamométrique','Aucun jeu en secouant la manivelle.',{add:['vmG']});
   if(OF<2){ g('Batterie');
     s('vr1','Retire les deux vis du tube diagonal (porte-bidon). Mesure leur entraxe (standard : 64 mm).','Allen 4 mm','Les deux bossages tournent dans le vide ou tiennent bien : un bossage qui tourne ne porte pas une batterie de 3 kg.',{rm:['vr1','vr2'],with:['vr2']});
-    s('rail','Pose le support de 388 mm sur le tube et aligne ses fentes sur les bossages. Essaie la batterie à blanc : sur ton cadre les bossages sont bas, près du pédalier. Si la batterie touche le tube de selle ou le dérailleur avant, arrête-toi : il faut une plaque de déport ou des colliers, à demander au vendeur.','Les mains','Ni fourche, ni dérailleur avant, ni jambe ne touchent la batterie.',{add:['rail']});
+    s('rail','Pose le support de 388 mm sur le tube et aligne ses fentes sur les bossages. Essaie la batterie à blanc : sur ton cadre les bossages sont bas, près du pédalier. Si la batterie touche le tube de selle ou le dérailleur avant, arrête-toi : il faut une plaque de déport ou des colliers, à demander au vendeur.','Les mains','Ni fourche, ni dérailleur avant, ni jambe ne touchent la batterie.',{add:['rail','ctrl']});
     s('vr1','Visse le bas sans serrer.','Allen 4 mm','La vis entre à la main.',{add:['vr1']});
     s('vr2','Visse le haut, aligne, puis serre les deux (4 à 5 N·m, inserts en alu).','Allen 4 mm','Le support ne bouge plus. Ajoute un collier autour du tube s\'il vibre.',{add:['vr2']});
-    if(OF==1) s('ctrl','Place le contrôleur dans sa sacoche, au bas du tube de selle, sorties vers le bas.','Sangles','Les genoux ne la touchent pas.',{add:['ctrl']});
+    if(OF==1) s('ctrl','Fixe le contrôleur sur le devant du tube de selle, au-dessus de la batterie, sorties vers le bas.','Sangles','Il ne bouge pas quand tu le pousses.',{add:['ctrl']});
   } else { g('Changer le porte-bagages');
     s('vpbD','Dévisse la vis basse droite de l\'ancien porte-bagages.','Allen 4 mm','Garde-boue toujours tenu.',{rm:['vpbD']});
     s('vpbG','Vis basse gauche.','Allen 4 mm','Retiens le porte-bagages.',{rm:['vpbG']});
     s('vpbH1','Vis haute droite.','Allen 4 mm','',{rm:['vpbH1']}); s('vpbH2','Vis haute gauche.','Allen 4 mm','',{rm:['vpbH2']});
     s('pb','Retire l\'ancien porte-bagages (et son antivol ou sa sacoche).','Les mains','',{rm:['pb']});
-    s('pb2','Présente le porte-bagages du kit (pieds écartés de 140 à 145 mm).','Les mains','Il est horizontal et ne touche pas le garde-boue.',{add:['pb2']});
+    s('pb2','Présente le porte-bagages du kit (pieds écartés de 140 à 145 mm).','Les mains','Il est horizontal et ne touche pas le garde-boue.',{add:OF==2?['pb2','ctrl']:['pb2']});
     s('vpbD','Vis basse droite, sans serrer.','Allen 4 ou 5 mm','Au moins 6 filets pris.',{add:['vpbD']}); s('vpbG','Vis basse gauche.','Allen 4 ou 5 mm','',{add:['vpbG']});
     s('vpbH1','Vis haute droite.','Allen 4 mm','',{add:['vpbH1']}); s('vpbH2','Vis haute gauche, puis serre les quatre (5 à 8 N·m).','Allen 4 mm','Aucun jeu en tirant de côté.',{add:['vpbH2']});
   }
@@ -676,11 +705,13 @@ function steps(){
   s('cbD','Retends et serre le câble avant.','Allen 5 mm (6 à 8 N·m)','La roue avant se bloque avant que le levier touche la poignée.',{out:false,amp:.25});
   s('cbG','Retends et serre le câble arrière.','Allen 5 mm (6 à 8 N·m)','Même essai à l\'arrière.',{out:false,amp:.25});
   g('Écran et gâchette');
-  s('ecran','Pose l\'écran à gauche de la potence, lisible depuis la selle.','Les mains','Guidon à fond : rien ne tape le cadre.',{add:['ecran']});
+  s('ecran','Pose l\'écran à droite de la potence, lisible depuis la selle.','Les mains','Guidon à fond : rien ne tape le cadre.',{add:['ecran']});
   s('vec','Serre son collier, sans l\'écraser.','Allen 3 mm','',{add:['vec']});
   if(OF!=1) s('gachette','Facultatif : pose la gâchette côté gauche. La fiche la limite à 6 km/h (aide à la marche).','Allen 3 mm','Si elle dépasse 6 km/h, débranche-la et retire-la.',{add:['gachette']});
+  g('Le cerveau du moteur');
+  s('ctrl',OF==0?'Voici le contrôleur : c\'est le cerveau du vélo. Sur ce kit, c\'est la couche grise entre le support et la batterie, avec « CONTRÔLEUR » écrit dessus. Une gaine en sort et se termine par trois prises.':OF==1?'Voici le contrôleur : c\'est le cerveau du vélo. C\'est le boîtier fixé sur le tube de selle. Trois prises en sortent ; il finira à l\'abri dans la sacoche.':'Voici le contrôleur : c\'est le cerveau du vélo. Sur ce kit, il est intégré au support de la batterie, sur le porte-bagages (sa place exacte peut changer). Une gaine descend jusqu\'aux trois prises.','Aucun','Tu sais où il est : tous les câbles vont vers lui.',{still:true});
   g('Câbles : repérer');
-  s('prises','Batterie toujours débranchée. Repère les trois prises qui sortent du contrôleur, '+(OF==0?'au pied du support, sur le tube incliné':OF==1?'sous la sacoche, sur le tube de selle':'sur le boîtier à l\'avant du porte-bagages (sa place exacte peut changer selon le kit)')+'. Sur le dessin, chaque câble a sa bague de couleur pour le suivre. Sur ton kit, les couleurs peuvent être différentes.','Les mains','Deux prises vont ensemble si elles ont la même couleur et le même nombre de broches.',{add:['prises','boite']});
+  s('prises','Batterie toujours débranchée. Repère les trois prises qui sortent du contrôleur, devant le tube de selle. Sur le dessin, chaque câble a sa bague de couleur pour le suivre. Sur ton kit, les couleurs peuvent être différentes.','Les mains','Deux prises vont ensemble si elles ont la même couleur et le même nombre de broches.',{add:['prises','boite']});
   g('Câble du moteur');
   s('cM1','Le câble sort du bout de l\'axe, côté gauche. Fais-lui faire une petite boucle vers le bas avant de le remonter : l\'eau de pluie goutte au lieu d\'entrer dans le moteur.','Les mains','La roue tourne sans toucher le câble.',{add:['cM1']});
   s('cM2',fr?'Monte-le derrière le fourreau gauche de la fourche, puis passe devant le cadre. Laisse une boucle souple sous la direction, pour la suspension et le guidon.':'Fais-le suivre sous la base arrière gauche, jusque sous le pédalier. Il ne doit jamais passer côté chaîne ni près des rayons.','Les mains','Le câble suit le tube, sans pendre.',{add:['cM2']});
@@ -698,23 +729,25 @@ function steps(){
   s('cE1','Descends le gros câble du raccord devant la colonne de direction, puis sous le tube incliné, jusqu\'au contrôleur.','Les mains','Le guidon tourne à fond sans tirer dessus.',{add:['cE1','fE'],bout:'fE'});
   s('fE','Branche-le sur sa prise : flèches face à face, pousse tout droit.','Les mains','La prise est enfoncée à fond.',{add:['fE']});
   g('Câbles : attacher et vérifier');
+  g('Câbles : ranger');
+  s('sacoche','Enroule le surplus de câble en grandes boucles, sans le plier. Mets les trois prises'+(OF==1?', le contrôleur':'')+' et les boucles dans la sacoche fournie, sur le tube de selle, puis ferme et serre les deux sangles.','Les mains','Aucune prise ne pend dehors et les genoux ne touchent pas la sacoche.',{add:['sacoche']});
   s('col3','Deux colliers à la colonne de direction. Ne serre pas les câbles de frein avec : ils doivent coulisser.','Colliers nylon, pince coupante','Les freins reviennent bien quand tu lâches les leviers.',{add:['col3']});
   s('colliers','Attache les câbles sous le tube incliné, un collier en bas et deux en haut. Coupe à ras pour ne pas te griffer.','Colliers nylon, pince coupante','Aucun câble ne pend près de la roue ou de la chaîne.',{add:['colliers']});
   s(null,'Tourne le guidon à fond à gauche, puis à fond à droite'+(fr?', et enfonce la fourche':'')+'. Pédale à l\'envers à la main.','Aucun','Aucun câble tendu, pincé ou frotté. Sinon, coupe le collier et redonne du mou.',{titre:'Essai du guidon'});
   g('Essai');
-  s('batterie',OF<2?'Glisse la batterie sur son support et verrouille-la à clé.':'Glisse la batterie dans le porte-bagages et verrouille-la.','Clé de batterie','Elle ne bouge pas.',{add:['batterie']});
+  s('batterie',OF<2?'Glisse la batterie sur son support et verrouille-la à clé. Sur le côté : la serrure (la clé) et la prise du chargeur, à vérifier sur ta batterie.':'Glisse la batterie dans le porte-bagages et verrouille-la.','Clé de batterie','Elle ne bouge pas.',{add:['batterie']});
   s(null,(fr?'Roue avant':'Roue arrière')+' levée : allume, pédale, le moteur aide. Freine : il coupe. Arrête de pédaler : il s\'arrête. Puis essai lent, resserrage après 50 km, et contrôle chez un vélociste.','Aucun','Coupure à 25 km/h. Aucun jeu dans les écrous d\'axe.');
   {let sec; for(const x of L) x.g?sec=x.g:x.sec=sec} ST=L.filter(x=>!x.g); ST.forEach(x=>x.n=x.titre?x.titre:x.p?parts[x.p].userData.name:(x===ST[0]?'Préparation':'Essai final'));
   $('list').innerHTML=''; let i=0; for(const x of L){if(x.g){const b=document.createElement('b'); b.textContent=x.g; $('list').append(b)} else {const d=document.createElement('button'), k=i++; d.textContent=`${k+1}. ${x.n}`; d.onclick=()=>go(k); $('list').append(d)}}
 }
 // pièces présentes sur le vélo d'origine
-const KIT=['moteur','bras','serre','vbr','eD','eG','pas','vps','capteur','rail','batterie','ctrl','pb2','phare','levD','levG','levDv','levGv','ecran','vec','gachette','prises','boite','fM','fP','fE','cM1','cM2','cM3','cP1','cD','cLD','cLG','cTh','cE1','col0','col3','colliers','vph'];
+const KIT=['moteur','bras','serre','vbr','eD','eG','pas','vps','capteur','rail','batterie','ctrl','pb2','phare','levD','levG','levDv','levGv','ecran','vec','gachette','prises','boite','sacoche','fM','fP','fE','cM1','cM2','cM3','cP1','cD','cLD','cLG','cTh','cE1','col0','col3','colliers','vph'];
 function baseSet(){const o=new Set(Object.keys(parts).filter(k=>!KIT.includes(k))); return o}
 function presentAt(n){const set=baseSet(); for(let i=0;i<n;i++){const x=ST[i]; (x.add||[]).forEach(k=>set.add(k)); (x.rm||[]).forEach(k=>set.delete(k))} return set}
 
 let cur=0, mode='all', sel=null, t0=0, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, one={}, val={}, done={};
 try{done=JSON.parse(localStorage.getItem('carratt-fait')||'{}')}catch(e){}
-const FOLLOW={boite:'prises',cM2:'cM1',cM3:'cM1',fM:'cM1',fP:'cP1',fE:'cE1',cLD:'cD',cLG:'cD',cTh:'cD',col0:'colliers',col3:'colliers',eD:'moteur',eG:'moteur',levDv:'levD',levGv:'levG',vec:'ecran',vph:'phare',vbr:'serre',vps:'pas'};
+const FOLLOW={get ctrl(){return OF==0?'rail':undefined},boite:'prises',cM2:'cM1',cM3:'cM1',fM:'cM1',fP:'cP1',fE:'cE1',cLD:'cD',cLG:'cD',cTh:'cD',col0:'colliers',col3:'colliers',eD:'moteur',eG:'moteur',levDv:'levD',levGv:'levG',vec:'ecran',vph:'phare',vbr:'serre',vps:'pas'};
 const CABLES=['cM1','cM2','cM3','cP1','cD','cLD','cLG','cTh','cE1'], helper=new T.Group(); S.add(helper);
 const ghostMat=new T.MeshBasicMaterial({color:0x1f6fe0,transparent:true,opacity:.17,depthWrite:false});
 function visibleSet(){ if(mode=='orig') return baseSet(); if(mode=='all') return presentAt(ST.length); const s=presentAt(cur), x=ST[cur]; if(x.p) s.add(x.p); (x.with||[]).forEach(k=>s.add(k)); if(x.p=='rl') s.add('moteur'); if(x.bout) s.add(x.bout); return s}
@@ -730,7 +763,7 @@ function layout(){const x=ST[cur], act=mode=='guide'?[x.p,...(x.with||[])]:[];
   for(const [id,g] of Object.entries(parts)){ if(act.includes(id)) continue; const k=kitVal(id); place(g,mode=='guide'&&['fM','fP','fE'].includes(id)&&ST.findIndex(y=>y.p==id)>cur?1:k,baseOf(id)); reveal(g,1)}}
 function highlight(){const x=ST[cur]; for(const [id,g] of Object.entries(parts)){const hot=(mode=='guide'&&(x.p==id||x.bout==id))||sel==id; g.traverse(m=>{if(m.material?.emissive){if(m.material.userData.e===undefined){m.material.userData.e=m.material.emissive.getHex(); m.material.userData.ei=m.material.emissiveIntensity} m.material.emissive.setHex(hot?0x0a5be0:m.material.userData.e); m.material.emissiveIntensity=hot?.6:m.material.userData.ei}})}}
 const isOut=x=>x.out??!!x.rm?.includes(x.p);
-function clearHelper(){helper.traverse(m=>{if(m.material!==ghostMat&&m.userData.own){m.geometry.dispose(); m.material.dispose()}}); helper.clear()}
+function clearHelper(){helper.traverse(m=>{if(m.material!==ghostMat&&m.userData.own){m.isSprite&&m.material.map.dispose(); m.geometry.dispose(); m.material.dispose()}}); helper.clear()}
 function mkHelper(){ clearHelper(); if(mode!='guide') return; const x=ST[cur], g=parts[x.p]; if(!g||x.still) return;
   const gh=g.clone(true); gh.position.set(0,0,0); gh.quaternion.identity(); gh.visible=true; gh.traverse(m=>{if(m.isMesh)m.material=ghostMat}); if(!CABLES.includes(x.p)) helper.add(gh);
   const own=m=>{m.userData.own=1; return m}, blue=()=>new T.MeshBasicMaterial({color:0x0a5be0}), a=g.userData.ax;
@@ -743,6 +776,9 @@ function mkHelper(){ clearHelper(); if(mode!='guide') return; const x=ST[cur], g
     if(sc.hex){const r=own(add(t,new T.TorusGeometry(sc.fl*.66,3,8,6),P(0x9aa3ad,{metalness:.9,roughness:.25}),V(0,-sc.d*.3,0))); r.rotation.x=Math.PI/2; bar(V(sc.fl*.7,-sc.d*.3,0),V(sc.fl*.7+110,-sc.d*.3,0),8)}
     else {const k=KEY[sc.d]; bar(V(0,-k*.5,0),V(0,24,0),k*1.1); bar(V(0,24,0),V(62,24,0),k*1.1)}
     helper.add(tool);
+    { const R2=Math.max(sc.d*1.5+4,sc.hex?sc.fl*.9:0);
+      const an=own(add(helper,new T.TorusGeometry(R2,1.8,10,48),new T.MeshBasicMaterial({color:0xff7a00,depthTest:false,depthWrite:false,transparent:true}),p.clone().addScaledVector(u,1.5))); an.quaternion.setFromUnitVectors(V(0,0,1),u); an.renderOrder=999;
+      const sp=new T.Sprite(new T.SpriteMaterial({map:label('ICI','#ffffff','#ff7a00',192,96,70),depthTest:false,transparent:true})); sp.scale.set(30,15,1); sp.position.copy(p).add(V(R2+22,-R2-8,0)); sp.renderOrder=1000; own(sp); helper.add(sp) }
     const R=Math.max(sc.d*2.2,sc.hex?sc.fl:9), ar=new T.Group(); ar.position.copy(p).addScaledVector(u,sc.top+3); ar.quaternion.setFromUnitVectors(V(0,0,1),u);
     own(add(ar,new T.TorusGeometry(R,1.1,8,40,Math.PI*1.5),blue())); const th=out?Math.PI*1.5:0, co=own(add(ar,new T.ConeGeometry(3.6,9,12),blue(),V(Math.cos(th)*R,Math.sin(th)*R,0))); co.quaternion.setFromUnitVectors(V(0,1),V(-Math.sin(th),Math.cos(th),0).multiplyScalar(out?1:-1));
     helper.add(ar); helper.userData.tool=tool; helper.userData.ar={ar,p0:ar.position.clone()}} else {helper.userData.tool=null; helper.userData.ar=null}
@@ -761,7 +797,7 @@ function specs(x){const g=parts[x.p]; let h=''; if(!g) return h; const sc=g.user
   const dm=DIM[x.p]; if(dm){const i=x.p=='moteur'?(OF?1:0):x.p=='batterie'?(OF==2?1:0):0; h+=`<dt>Cotes</dt><dd>${dm[i]}</dd>`}
   return h?`<dl>${h}</dl>`:''}
 function card(){const x=ST[cur], sp=specs(x);
-  $('step').innerHTML=`<small>${x.sec} · étape ${cur+1} sur ${ST.length}</small><h3>${x.n}</h3><p>${x.t}</p>${x.o=='Aucun'?'':`<div class="outil"><b>Il te faut</b>${x.o}</div>`}${x.c?`<div class="verif"><b>Vérifie</b>${x.c}</div>`:''}${sp?`<details class="plus" ${document.body.classList.contains('simple')?'':'open'}><summary>Détails de la pièce</summary>${sp}</details>`:''}`;
+  $('step').innerHTML=`<small>${x.sec} · étape ${cur+1} sur ${ST.length}</small><h3>${x.n}</h3><p>${x.t}</p>${x.o=='Aucun'?'':`<div class="outil"><b>Il te faut</b>${x.o}</div>`}${parts[x.p]?.userData.sc&&!x.still?'<div class="outil"><b>Quel trou ?</b>Celui entouré en orange, marqué « ICI ».</div>':''}${x.c?`<div class="verif"><b>Vérifie</b>${x.c}</div>`:''}${sp?`<details class="plus" ${document.body.classList.contains('simple')?'':'open'}><summary>Détails de la pièce</summary>${sp}</details>`:''}`;
   [...$('list').querySelectorAll('button')].forEach((d,i)=>{d.classList.toggle('on',i==cur); d.classList.toggle('vu',!!done[OF+':'+i])});
   const n=Object.keys(done).filter(k=>done[k]&&k.startsWith(OF+':')).length; $('prog').style.width=100*n/ST.length+'%'; $('avance').textContent=`${n} étape(s) faite(s) sur ${ST.length}`;
   $('fait').setAttribute('aria-pressed',!!done[OF+':'+cur]); $('fait').textContent=done[OF+':'+cur]?'Étape faite ✓':'Marquer cette étape comme faite'}
@@ -773,7 +809,7 @@ function chips(){const c=$('chips'); c.innerHTML=''; for(const id of KIT){ if(!p
 function toggle(id){ if(mode!='all'){mode='all'; view()} one[id]=one[id]?0:1; sel=one[id]?id:null; const b=$('chips').querySelector(`[data-id="${id}"]`); b?.setAttribute('aria-pressed',!!one[id]); apply()}
 function frame(dir,target,dist){O.target.copy(target); C.position.copy(target).addScaledVector(dir.normalize(),dist)}
 function view(v='34'){const t=V(K.wb/2,190), d=Math.max(1.12,1.55/C.aspect)*2500; frame(v=='side'?V(0,.05,1):v=='left'?V(0,.05,-1):V(.55,.28,1),t,d)}
-function VIEW(id){ const W={prises:OF==2?[.55,.35,1]:[.75,.6,1], fM:OF==2?[.3,.4,1]:[.75,.6,1], fP:OF==2?[.3,.4,1]:[.75,.6,1], fE:OF==2?[.3,.4,1]:[.75,.6,1], cM1:[.25,.15,-1], cM2:OF?[.6,.2,-1]:[.15,.1,-1], cM3:OF?[.2,.2,-1]:[.6,.75,1], col0:OF?[.6,.2,-1]:[.1,.15,-1], cP1:[.2,.3,-1], cD:[-1,.55,-.5], cLD:[1,.5,.7], cLG:[1,.5,-.7], cTh:[-1,.5,-.8], cE1:[.6,.25,1], col3:[1,.2,.7], colliers:[.5,-.05,1]}; if(W[id]) return W[id]; if(/^(old|lev)[DG]/.test(id)) return [-1,.85,id[3]=='D'?.45:-.45]; if(/^grip/.test(id)) return [-1,.9,id[4]=='D'?.35:-.35];
+function VIEW(id){ const W={prises:[.8,.3,1], fM:[.8,.3,1], fP:[.8,.3,1], fE:[.8,.3,1], ctrl:OF==0?[.45,.45,1]:[.7,.35,1], sacoche:[.45,.3,1], cM1:[.25,.15,-1], cM2:OF?[.6,.2,-1]:[.15,.1,-1], cM3:OF?[.2,.2,-1]:[.6,.75,1], col0:OF?[.6,.2,-1]:[.1,.15,-1], cP1:[.2,.3,-1], cD:[-1,.55,-.5], cLD:[1,.5,.7], cLG:[1,.5,-.7], cTh:[-1,.5,-.8], cE1:[.6,.25,1], col3:[1,.2,.7], colliers:[.5,-.05,1]}; if(W[id]) return W[id]; if(/^(old|lev)[DG]/.test(id)) return [-1,.85,id[3]=='D'?.45:-.45]; if(/^grip/.test(id)) return [-1,.9,id[4]=='D'?.35:-.35];
   return {ecran:[-1,.8,-.3], vec:[-1,.3,-.5], gachette:[-1,.8,-.35], rail:[-.5,.75,1], vr1:[-.5,.75,1], vr2:[-.5,.75,1], cE:[.1,.25,-1], capteur:[.15,.25,-1]}[id]}
 function go(i){cur=Math.max(0,Math.min(ST.length-1,i)); mode='guide'; sel=null; one={}; $('ex').value=0; t0=performance.now(); apply(); chips();
   const x=ST[cur], g=parts[x.p]; if(!g){view(); return}
