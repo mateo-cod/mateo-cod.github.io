@@ -49,7 +49,24 @@ input[type=number]{font:inherit;width:6rem;padding:6px;border:1px solid var(--li
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px}
 footer{margin-top:48px;background:var(--dark);color:#ddd;padding:26px 0;font-size:.88rem}
 @media(max-width:900px){.atelier{grid-template-columns:1fr}.scene{top:0;position:static}#v{height:56vh}}
-@media(max-width:700px){.top{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:6px 12px}.top button{flex:none}.top>*{flex:none}}
+#guidee{order:3;flex:1 0 100%;min-height:66px;font-size:1.6rem;font-weight:700;background:var(--gold);border-color:var(--gold);color:var(--dark);border-radius:16px;margin:4px 0 2px}
+.top .logo{margin-right:auto}
+section{scroll-margin-top:150px}
+@media(min-width:701px){#guidee{order:0;flex:0 0 auto;padding-left:44px;padding-right:44px}}
+@media(max-width:700px){.top{padding:8px 12px}}
+@media(max-width:700px){
+.card.tab{border:0;padding:0;background:none;box-shadow:none;overflow:visible}
+table.fiches,.fiches tbody,.fiches td{display:block;width:auto}
+.fiches tr:first-child{display:none}
+.fiches tr{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.fiches td{border:0;padding:0;margin-top:10px;font-size:1.02rem;line-height:1.45}
+.fiches td:first-child{order:-2;margin:0;font-weight:700;font-size:1.2rem}
+.fiches td[data-l]::before{content:attr(data-l);display:block;font-size:.82rem;font-weight:600;opacity:.65}
+.fiches td.verdict{order:-1}
+.fiches td.verdict::before{content:attr(data-b);display:table;font-weight:700;font-size:1rem;border-radius:8px;padding:4px 10px;margin-bottom:6px}
+.fiches td.ok::before{background:#e3f3e8;color:#14592f}
+.fiches td.att::before{background:#fff0d2;color:#6e4300}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body:not(.simple) #tete,body:not(.simple) #recentre,body:not(.simple) #astuce,#astuce[hidden],body:not(.simple) #accueil,body:not(.simple) #feuille,#feuille[hidden],#accueil[hidden]{display:none!important}
 #recentre,#astuce{display:none}
@@ -109,6 +126,23 @@ body.simple #step dl{font-size:1.05rem}
 .role{background:#eaf1fb;border-radius:16px;margin-top:12px;padding:10px 14px;font-size:1.1rem;line-height:1.45}.role b{font-size:1.3rem}.role p{margin:6px 0 0}
 .achat a{display:block;background:var(--bg2);border-radius:14px;padding:14px;margin-top:10px;font-size:1.1rem;font-weight:600}.achat p{font-size:1.05rem}
 .renvoi{font-weight:700;font-size:1.15rem;margin:16px 0 0}
+/* mode guidé plus compact : plus de place pour les consignes */
+body.simple #tete{padding:calc(3px + env(safe-area-inset-top,0px)) 10px 3px;gap:8px}
+body.simple #ou{font-size:.98rem}body.simple #tete button{min-height:38px;font-size:.9rem;padding:.2rem .8rem}
+body.simple #ligne{height:4px}
+body.simple .scene{flex-basis:35%}
+body.simple .nav{gap:8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
+body.simple .nav button{min-height:50px;font-size:1.05rem}
+body.simple .panneau.suite .nav::before{font-size:.74rem;margin:-2px 0 -4px}
+body.simple #step{padding:6px 14px 12px;font-size:1rem}
+body.simple #step .geste{gap:8px;margin:0}body.simple #step .geste svg{width:38px;height:38px}body.simple #step .geste b{font-size:1.75rem}
+body.simple #step .kit-outil{gap:10px;padding:6px 12px;margin-top:6px}body.simple #step .kit-outil i{width:32px;font-size:1.4rem}body.simple #step .kit-outil i svg{width:32px;height:32px}body.simple #step .kit-outil span{font-size:1.15rem}
+body.simple #step .rond{margin-top:6px;padding:8px 12px}body.simple #step .rond b{font-size:1.5rem}body.simple #step .rond span{font-size:.95rem}
+body.simple #step .ecoute{min-height:46px;margin-top:8px;font-size:1.1rem}body.simple #step .ecoute span{font-size:1.1rem}
+body.simple #step h4{font-size:1.12rem;margin:12px 0 0;padding-top:10px;border-top-width:2px}
+body.simple #step ol.etapes{margin-top:8px}body.simple #step ol.etapes li{font-size:1.06rem;line-height:1.4;gap:10px;margin-bottom:8px}body.simple #step ol.etapes li::before{width:25px;height:25px;font-size:.88rem;line-height:25px}
+body.simple #step :is(.sens,.fort,.gare,.bon){font-size:.98rem;line-height:1.4;padding:8px 10px}body.simple #step :is(.sens,.fort,.gare,.bon) i{font-size:1.2rem}
+body.simple #step :is(.rate,.role,.achat p,.achat a){font-size:1rem}body.simple #step .role b,body.simple #step .renvoi{font-size:1.05rem}body.simple #step dl{font-size:.95rem}
 </style></head><body>
 <script>{const h=location.hash, petit=matchMedia('(max-width:700px),(pointer:coarse) and (max-width:1000px)').matches; if(h=='#guide'||(petit&&h!='#complet')) document.body.classList.add('simple')} setTimeout(()=>{const b=document.getElementById('go'); if(b&&b.disabled) b.textContent='Pas d\u2019internet ? Recharge la page'},20000)</script>
 <div id="accueil"><h1>Électrifier le vélo</h1><p class="bienvenue">🚲 ➜ ⚡<br>On met un moteur sur le vélo.<br><span id="a-nb">49</span> petites étapes.</p><p><small id="a-kit"></small></p>
@@ -116,7 +150,6 @@ body.simple #step dl{font-size:1.05rem}
 <div id="feuille" hidden role="dialog" aria-modal="true" aria-labelledby="f-titre"><div id="f-tete"><h2 id="f-titre"></h2><button id="f-fermer">Fermer ✕</button></div><div id="f-corps"></div></div>
 <a class="skip" href="#montage">Aller au montage</a>
 <nav class="top" aria-label="Sections"><span class="logo">Carratt <b>électrique</b></span>
-<a href="#avant">Avant</a><a href="#compat">Compatibilité</a><a href="#kits">Le kit</a><a href="#outils">Outils</a><a href="#montage">Montage</a><a href="#regles">Règles</a>
 <button id="guidee">Mode guidé</button><button id="ts" aria-pressed="false">Texte plus grand</button></nav>
 <header class="hero"><div class="wrap"><h1>Électrifier son vélo,<br>vis après vis.</h1>
 <p>Le Carratt C435 Cristall, en 3D, avec ses marquages. Tu choisis un kit, puis tu avances étape par étape : la pièce à toucher s'anime et montre où elle va.</p>
@@ -127,25 +160,25 @@ body.simple #step dl{font-size:1.05rem}
 <div class="card"><span class="num">1</span><h3>La largeur arrière</h3>Un VTC a en standard 135 mm entre les pattes. Le moteur du kit A demande 138 mm : on écarte très légèrement le cadre, sans le tordre.</div>
 <div class="card"><span class="num">2</span><h3>Acheter un bras de couple</h3>Il n'est pas fourni. Il empêche l'axe du moteur de tourner et d'abîmer le cadre.</div>
 <div class="card"><span class="num">3</span><h3>Exiger le certificat</h3>Aucune des trois fiches n'affiche la norme EN 15194. La demander par écrit, puis prévenir l'assureur.</div></div></section>
-<section id="compat"><h2>Est-ce que ça monte sur ce vélo ?</h2><p>Comparaison avec les <strong>cotes standard d'un VTC 28 pouces</strong>, trouvées sur Internet. Elles n'ont pas été mesurées sur ce vélo.</p><div class="card" style="overflow-x:auto"><table>
+<section id="compat"><h2>Est-ce que ça monte sur ce vélo ?</h2><p>Comparaison avec les <strong>cotes standard d'un VTC 28 pouces</strong>, trouvées sur Internet. Elles n'ont pas été mesurées sur ce vélo.</p><div class="card tab" style="overflow-x:auto"><table class="fiches">
 <tr><th>Point</th><th>Cote standard retenue</th><th>Kit</th><th>Verdict</th></tr>
-<tr><td>Pattes arrière (kit A)</td><td>135 mm (<a href="https://www.sheldonbrown.com/frame-spacing.html">VTC et VTT</a>)</td><td>138 mm</td><td>Passe en général en écartant 1,5 mm de chaque côté à la main. Ne jamais tordre un cadre alu pour de bon. Un vieux cadre à 126 mm ne conviendrait pas.</td></tr>
-<tr><td>Fourche (kits B et C)</td><td>100 mm</td><td>100 mm</td><td>La largeur va. Le moteur sur fourche suspendue reste déconseillé.</td></tr>
-<tr><td>Vis du support (kits A et B)</td><td><a href="https://wikipedia.com/wiki/Bottle_cage">2 vis M5 écartées de 64 mm</a>, sur le tube diagonal</td><td>support Hailong</td><td>Compatible. La hauteur des vis n'est pas normalisée : d'après les photos elles sont basses, essayer la batterie à blanc avant de serrer.</td></tr>
-<tr><td>Porte-bagages (kit C)</td><td>roue 700C, environ 70 cm avec pneu</td><td>kit vendu pour 28 pouces ; 391 mm de haut, pieds écartés de 140 à 145 mm</td><td>Prévu pour ce format. Vérifier au montage qu'il passe au-dessus du garde-boue.</td></tr>
-<tr><td>Leviers à coupure</td><td>freins V</td><td>leviers mécaniques</td><td>Compatibles d'après la fiche du kit C (freins V et disques).</td></tr>
-<tr><td>Capteur de pédalage</td><td>pédalier à axe carré (vu sur les photos)</td><td>pas pour Hollowtech II ni Octalink</td><td>Compatible.</td></tr>
-<tr><td>Roue libre (kit A)</td><td>6 vitesses : presque toujours vissée</td><td>moteur à roue libre vissée</td><td>Compatible si la tienne est bien vissée.</td></tr></table></div></section>
+<tr><td>Pattes arrière (kit A)</td><td data-l="Ton vélo (cote standard)">135 mm (<a href="https://www.sheldonbrown.com/frame-spacing.html">VTC et VTT</a>)</td><td data-l="Le kit">138 mm</td><td class="verdict att" data-b="⚠ Passe, avec précaution">Passe en général en écartant 1,5 mm de chaque côté à la main. Ne jamais tordre un cadre alu pour de bon. Un vieux cadre à 126 mm ne conviendrait pas.</td></tr>
+<tr><td>Fourche (kits B et C)</td><td data-l="Ton vélo (cote standard)">100 mm</td><td data-l="Le kit">100 mm</td><td class="verdict att" data-b="⚠ Déconseillé sur sa fourche">La largeur va. Le moteur sur fourche suspendue reste déconseillé.</td></tr>
+<tr><td>Vis du support (kits A et B)</td><td data-l="Ton vélo (cote standard)"><a href="https://wikipedia.com/wiki/Bottle_cage">2 vis M5 écartées de 64 mm</a>, sur le tube diagonal</td><td data-l="Le kit">support Hailong</td><td class="verdict ok" data-b="✔ Compatible">Compatible. La hauteur des vis n'est pas normalisée : d'après les photos elles sont basses, essayer la batterie à blanc avant de serrer.</td></tr>
+<tr><td>Porte-bagages (kit C)</td><td data-l="Ton vélo (cote standard)">roue 700C, environ 70 cm avec pneu</td><td data-l="Le kit">kit vendu pour 28 pouces ; 391 mm de haut, pieds écartés de 140 à 145 mm</td><td class="verdict att" data-b="⚠ À vérifier au montage">Prévu pour ce format. Vérifier au montage qu'il passe au-dessus du garde-boue.</td></tr>
+<tr><td>Leviers à coupure</td><td data-l="Ton vélo (cote standard)">freins V</td><td data-l="Le kit">leviers mécaniques</td><td class="verdict ok" data-b="✔ Compatible">Compatibles d'après la fiche du kit C (freins V et disques).</td></tr>
+<tr><td>Capteur de pédalage</td><td data-l="Ton vélo (cote standard)">pédalier à axe carré (vu sur les photos)</td><td data-l="Le kit">pas pour Hollowtech II ni Octalink</td><td class="verdict ok" data-b="✔ Compatible">Compatible.</td></tr>
+<tr><td>Roue libre (kit A)</td><td data-l="Ton vélo (cote standard)">6 vitesses : presque toujours vissée</td><td data-l="Le kit">moteur à roue libre vissée</td><td class="verdict att" data-b="⚠ À vérifier">Compatible si la tienne est bien vissée.</td></tr></table></div></section>
 <section id="kits"><h2>Choisir le kit</h2><p>Trois kits en vente à moins de 500 € sur yosepower.com (prix lus le 25/12/2026). La 3D et les étapes suivent le kit choisi.</p><div id="offers" class="cartes"></div>
 <div class="card" id="bras-couple"><h3>En plus : le bras de couple (obligatoire avec ces kits)</h3><p>Le moteur tourne autour de son axe. Quand il pousse, il essaie aussi de faire tourner l'axe. Le bras de couple le retient : sans lui, l'axe peut tourner, arracher le fil du moteur et abîmer le cadre ou la fourche, jusqu'à faire sortir la roue.</p><p>Il se pose à gauche : l'anneau sur les côtés plats de l'axe, le collier métal autour du tube. La 3D le montre et le montage l'explique geste par geste.</p><p><a href="https://www.amazon.fr/dp/B0F13HBCZM" target="_blank" rel="noopener">Le modèle dessiné : lot de 2, sur Amazon</a> · <a href="https://ozo-electric.com/en/torque-arm/991342-torque-arm-collier-fourche.html" target="_blank" rel="noopener">Autre modèle à collier chez OZO, 25 € le 25/12/2026</a></p><p><small>Demande au vendeur du moteur la taille de son axe avant de commander.</small></p></div></section>
-<section id="outils"><h2>Les outils à sortir</h2><div class="card"><table>
+<section id="outils"><h2>Les outils à sortir</h2><div class="card tab"><table class="fiches">
 <tr><th>Outil</th><th>Pour quoi</th></tr>
-<tr><td>Clés Allen 2, 3, 4, 5 et 8 mm</td><td>Support, leviers, câbles, manivelle</td></tr>
-<tr><td>Clés plates 14, 15, 18 et 19 mm</td><td>Écrous de roue (à vérifier sur le vélo et le kit)</td></tr>
-<tr><td>Clé dynamométrique</td><td>Écrous moteur et manivelle</td></tr>
-<tr><td>Démonte-roue libre Shimano et grosse clé</td><td>Passer la roue libre sur la roue moteur (kit A)</td></tr>
-<tr><td>Arrache-manivelle, démonte-pneus, pompe</td><td>Capteur de pédalage, pneu</td></tr>
-<tr><td>Mètre, colliers nylon, pince coupante</td><td>Mesures et câbles</td></tr></table></div></section>
+<tr><td>Clés Allen 2, 3, 4, 5 et 8 mm</td><td data-l="Sert à">Support, leviers, câbles, manivelle</td></tr>
+<tr><td>Clés plates 14, 15, 18 et 19 mm</td><td data-l="Sert à">Écrous de roue (à vérifier sur le vélo et le kit)</td></tr>
+<tr><td>Clé dynamométrique</td><td data-l="Sert à">Écrous moteur et manivelle</td></tr>
+<tr><td>Démonte-roue libre Shimano et grosse clé</td><td data-l="Sert à">Passer la roue libre sur la roue moteur (kit A)</td></tr>
+<tr><td>Arrache-manivelle, démonte-pneus, pompe</td><td data-l="Sert à">Capteur de pédalage, pneu</td></tr>
+<tr><td>Mètre, colliers nylon, pince coupante</td><td data-l="Sert à">Mesures et câbles</td></tr></table></div></section>
 <section id="montage"><h2>Le montage</h2>
 <div class="atelier"><div id="tete"><span id="ou">Étape</span><button id="menu">☰ Menu</button></div><div id="ligne"><i id="barre"></i></div><div class="scene">
 <div id="v" role="img" aria-label="Modèle 3D du vélo. Le texte de chaque étape décrit la même chose."><div id="charge">Chargement du modèle 3D… Il faut une connexion internet.</div><button id="recentre">Recadrer</button><div id="astuce">Un doigt : tourner · Deux : zoomer</div><div id="tag">Glisser : tourner · Molette : zoom · Clic sur une pièce du kit : l'éclater</div></div>
