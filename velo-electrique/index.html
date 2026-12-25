@@ -207,7 +207,7 @@ function screw(id,name,p,dir,d=5,len=14,hex=false){const u=V(...dir).normalize()
     else {rod(g,at(1.2),at(1.2+h),d*1.7,steel(),d*1.7,32); rod(g,at(1.2+h-.6),at(1.2+h+.15),KEY[d]*1.1547,black(),KEY[d]*1.1547,6)}}
   else rod(g,at(-.5),at(.2),KEY[d]*.8,black(),KEY[d]*.8,6);
   rod(g,at(-len),at(0),d*.82,steel()); for(let k=PITCH[d];k<len;k+=PITCH[d]){const m=add(g,new T.TorusGeometry(d*.42,d*.085,6,18),steel(),at(-k)); m.quaternion.setFromUnitVectors(V(0,0,1),u)}
-  if(!headless) rod(g,at(1.2+h+.2),at(1.2+h+.5),1.4,orange()), ball(g,at(1.2+h+.4).add(V(u.z?d*.62:0,u.z?0:0,u.z?0:d*.62)),1.8,orange());
+  if(!headless) for(const m of [rod(g,at(1.2+h+.2),at(1.2+h+.5),1.4,orange()), ball(g,at(1.2+h+.4).add(V(u.z?d*.62:0,0,u.z?0:d*.62)),1.8,orange())]) m.userData.repere=1, m.visible=false;
   return g}
 
 function wheel(g,c,rad,hubD,hubW,hubMat,nutZ){
@@ -351,8 +351,8 @@ function dLevier(g,p,sg,mat){const sh=rpoly([[0,13],[0,30],[18,45],[44,56],[84,5
 function dManette(g,grip,z){const axe=k=>grip(z*k);
   turned(g,axe(190),axe(215),[[0,17],[.08,20],[.9,20],[1,18]],black());
   for(let i=0;i<22;i++){const a=i*PI/11; for(const k of [196,202,208]) bx(g,3.4,3.4,4.6,black(),axe(k).add(V(Math.cos(a)*20,Math.sin(a)*20,0)),a,1)}
-  bx(g,26,30,13,gloss(),axe(187).add(V(9,0)),0,5); plane(g,24,7,txt('SHIMANO'),axe(187).add(V(9,15.4)),0).rotation.set(-PI/2,0,z>0?-PI/2:PI/2);
-  rod(g,axe(187).add(V(17,14)),axe(187).add(V(17,16)),9,P(0xf2c200,{roughness:.4}));
+  bx(g,26,30,13,gloss(),axe(183).add(V(9,0)),0,5); plane(g,16,2.8,txt('SHIMANO'),axe(183).add(V(4,15.6)),0).quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(Math.sign(z),0,0),V(0,0,-Math.sign(z)),V(0,1,0)));
+  rod(g,axe(183).add(V(17.5,14)),axe(183).add(V(17.5,16)),8,P(0xf2c200,{roughness:.4}));
   turned(g,axe(215),axe(232),[[0,17],[.2,20],[1,17]],rubber()); turned(g,axe(306),axe(321),[[0,17],[.5,19.5],[.9,18],[1,0]],rubber())}
 
 function dBequille(g,BB,rad){const a=V(BB.x-95,BB.y+8,-52), b=V(BB.x-118,BB.y-55,-84), c=V(BB.x-175,-rad+12,-150);
@@ -464,8 +464,8 @@ function build(){
   tube(po,[-305,-240,-160,-80,0,80,160,240,305].map(grip),23,gloss(),100);
   for(const z of [-1,1]){const po=part('grip'+(z>0?'D':'G'),'Poignée et manette RevoShift '+(z>0?'droite':'gauche'),[0,0,z*320]); tube(po,[grip(z*215),grip(z*260),grip(z*318)],34,rubber()); rod(po,grip(z*190),grip(z*214),40,black()); rod(po,grip(z*196),grip(z*208),42,P(0x6f757c,{metalness:.6})); dManette(po,grip,z)}
   for(const z of [-1,1]) plane(po,52,13,txt('ZOOM'),grip(z*112).add(V(0,14.5)),0).rotation.set(-PI/2,0,z>0?-PI/2:PI/2);
-    const bell=part('sonnette','Sonnette'); add(bell,new T.SphereGeometry(27,24,12,0,PI*2,0,PI/2),gloss(),grip(-150).add(V(0,16)));
-  const cp=part('compteur','Compteur d\'origine'); bx(cp,42,14,52,P(0xf1f2f2,{roughness:.2,clearcoat:1}),sh.clone().add(V(22,52)),.35,6); const sc=plane(cp,30,36,label('12.4','#122','#b9c9bd',128,160,46),sh.clone().add(V(20,60.5))); sc.rotation.set(-PI/2,.35,0,'ZYX');
+    const bell=part('sonnette','Sonnette'); add(bell,new T.SphereGeometry(24,24,12,0,PI*2,0,PI/2),gloss(),grip(-148).add(V(-6,16))); rod(bell,grip(-148).add(V(-6,8)),grip(-148).add(V(-6,16.5)),20,gloss());
+  const cp=part('compteur','Compteur d\'origine'); bx(cp,42,14,52,P(0xf1f2f2,{roughness:.2,clearcoat:1}),sh.clone().add(V(22,52)),.35,6); const sc=plane(cp,30,36,label('12.4','#122','#b9c9bd',128,160,46),sh.clone().add(V(19.4,59.4))); sc.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(Math.cos(.35),Math.sin(.35),0),V(-Math.sin(.35),Math.cos(.35),0)));
   for(const [z,end] of [[-1,K.frc.clone().add(V(0,56,40))],[1,K.rrc.clone().add(V(0,56,40))]]) tube(part('cables0','Câbles de frein et de vitesses'),[grip(z*185).add(V(30,0)),bar.clone().add(V(110,6,z*80)),ht.clone().add(V(48,-12,z*22)),z<0?end.clone().add(V(-28,90,-5)):ttH.clone().add(V(-60,-14,26)),z<0?end:ttS.clone().add(V(40,6,22)),...(z>0?[end]:[])],6.5,black());
   // freins V
   const brake=(id,name,c,out,sz)=>dFrein(part(id,name),c,out,sz);
@@ -535,17 +535,17 @@ function buildKit(q){
   // phare du kit
   if(OF){const p=crown.clone().add(V(66,24)), g=part('phare','Phare du kit',[240,120,0]); rod(g,p.clone().add(V(-22,0)),p.clone().add(V(24,0)),40,gloss(),66); rod(g,p.clone().add(V(24,0)),p.clone().add(V(28,0)),62,chrome()); ball(g,p.clone().add(V(24,0)),26,P(0xffffff,{emissive:0xfff2c0,emissiveIntensity:.5})); rod(g,crown,p,8,steel())}
   // leviers de frein avec coupure
-  const lever=(id,name,z,mat,kit)=>{const g=part(id,name,[140,90,z*.8]), p=grip(z*172); rod(g,grip(z*163),grip(z*181),36,mat); bx(g,30,22,18,mat,p.clone().add(V(17,0)),0,6); dLevier(g,p,z,kit?gloss():alu()); if(kit){bx(g,18,14,12,P(0x2a2d33),p.clone().add(V(16,-14)),0,3); ball(g,p.clone().add(V(18,13)),7,red())} screw(id+'v',kit?'Vis de serrage du levier '+(z>0?'droit':'gauche'):'Vis de l\'ancien levier '+(z>0?'droit':'gauche'),p.clone().add(V(13,13)),[.7,.7,0],5,14)};
+  const lever=(id,name,z,mat,kit)=>{const g=part(id,name,[140,90,z*.8]), p=grip(z*166); rod(g,grip(z*157),grip(z*175),36,mat); bx(g,30,22,18,mat,p.clone().add(V(17,0)),0,6); dLevier(g,p,z,kit?gloss():alu()); if(kit){bx(g,18,14,12,P(0x2a2d33),p.clone().add(V(16,-14)),0,3)} screw(id+'v',kit?'Vis de serrage du levier '+(z>0?'droit':'gauche'):'Vis de l\'ancien levier '+(z>0?'droit':'gauche'),p.clone().add(V(13,13)),[.7,.7,0],5,14)};
   lever('oldD','Ancien levier droit',1,alu(),false); lever('oldG','Ancien levier gauche',-1,alu(),false); lever('levD','Levier droit à coupure',1,black(),true); lever('levG','Levier gauche à coupure',-1,black(),true);
   parts.oldDv.userData.ex.set(40,200,80); parts.oldGv.userData.ex.set(40,200,-80);
   // écran, gâchette
-  const col=OF==2, sn=part('ecran',col?'Écran couleur M500':OF?'Écran KD21C':'Écran C500',[0,240,0]), zc=-96, gp=grip(zc), W=col?70:88, H=col?48:58;
+  const col=OF==2, sn=part('ecran',col?'Écran couleur M500':OF?'Écran KD21C':'Écran C500',[0,240,0]), zc=-80, gp=grip(zc), W=col?70:88, H=col?48:58;
   const ck=add(sn,new T.TorusGeometry(13.5,3.2,10,36),gloss(),gp); const hb=new T.Group(); hb.position.copy(gp).add(V(2,30,0)); hb.rotation.z=.55; sn.add(hb);
   bx(hb,H,20,W,gloss(),V(0,0,0),0,7); rod(sn,gp.clone().add(V(0,12,0)),gp.clone().add(V(2,24,0)),12,gloss());
   const ec=tex(canvas(440,290,g=>{g.fillStyle=col?'#0b0d10':'#b9cdbd';g.fillRect(0,0,440,290); g.fillStyle=col?'#fff':'#12231a'; g.textAlign='center'; g.font='bold 130px Arial'; g.fillText('18.4',215,170); g.font='bold 34px Arial'; g.fillText('km/h',375,170); g.fillText('AIDE 2',90,48); g.fillText('250 W',360,48); for(let i=0;i<5;i++){g.fillStyle=i<4?(col?'#7ddc3a':'#12231a'):'#7778'; g.fillRect(30+i*78,230,66,26)}}));
   const pm=add(hb,new T.PlaneGeometry(W-12,H-12),new T.MeshBasicMaterial({map:ec,toneMapped:false}),V(0,10.6,0)); pm.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,1),V(1,0,0),V(0,1,0)));
   for(const z of [-1,1]) ball(hb,V(-H/2+8,8,z*(W/2-3)),6,P(0x33363b));
-  screw('vec','Vis du collier d\'écran',grip(-96).add(V(-17,0)),[-1,0,0],4,10);
+  screw('vec','Vis du collier d\'écran',grip(-80).add(V(-17,0)),[-1,0,0],4,10);
   const th=part('gachette','Gâchette (aide à la marche)',[0,200,-160]), tp=grip(-148); rod(th,grip(-156),grip(-140),38,black()); bx(th,14,9,22,gloss(),tp.clone().add(V(-24,-6)),.3,3);
   // câbles
   // ---------- câbles : un tronçon par étape, prises et colliers ----------
@@ -572,16 +572,16 @@ function buildKit(q){
     cable('cM3','Câble moteur : jusqu\'au contrôleur',OF==1?[m2,along(520,-28,-22),along(260,-28,-24),along(80,-20,-30),onS(100).add(V(24,0,-30)),fin(PM,axM,100),fin(PM,axM,72)]:[m2,along(520,-28,-22),along(260,-28,-24),along(90,-10,-30),onS(100).add(V(-8,0,-26)),onS(st-60).add(V(-14,0,-24)),fin(PM,axM,100),fin(PM,axM,72)]) }
   // capteur
   const s0=plus(BB,18,34,-46);
-  cable('cP1','Câble du capteur de pédalage',OF==0?[s0,plus(BB,12,52,-38),plus(BB,-6,56,-14),along(80,40,10),along(115,36,36),fin(PP,axM,72)]
+  cable('cP1','Câble du capteur de pédalage',OF==0?[s0,along(52,14,-40),along(76,34,-28),along(94,42,0),along(114,40,28),fin(PP,axM,72)]
     :OF==1?[s0,plus(BB,6,88,-32),fin(PP,axM,100),fin(PP,axM,72)]
     :[s0,plus(BB,0,86,-30),onS(200).add(V(8,0,-22)),onS(st-60).add(V(-10,0,-18)),fin(PP,axM,100),fin(PP,axM,72)]);
   // avant du vélo : boîtier de raccordement, écran, leviers, gâchette
   const J=plus(ht,52,24,0), bo=part('boite','Raccord du faisceau avant'); bx(bo,18,18,40,gloss(),J,0,4);
   const branche=(id,name,pts,z,coul)=>{const bout=plus(J,0,26,z), g=cable(id,name,[...pts,bout]); corps(g,plus(J,0,8,z),V(0,1,0),coul,10,18); g.userData.near=520};
-  const zg=-96, ge=grip(zg);
+  const zg=-80, ge=grip(zg);
   branche('cD','Câble de l\'écran',[plus(ge,12,26,0),plus(ge,36,22,34),plus(bar,32,8,-46),plus(J,8,42,-18)],-14,0x1f9d4d);
-  branche('cLD','Câble du levier droit',[plus(grip(172),26,-4),plus(grip(138),46,-16),plus(bar,50,-14,62),plus(J,14,36,20)],12,0xc4121a);
-  branche('cLG','Câble du levier gauche',[plus(grip(-172),26,-4),plus(grip(-138),46,-16),plus(bar,52,-26,-62),plus(J,18,32,-6)],3,0xc4121a);
+  branche('cLD','Câble du levier droit',[plus(grip(166),26,-4),plus(grip(138),46,-16),plus(bar,50,-14,62),plus(J,14,36,20)],12,0xc4121a);
+  branche('cLG','Câble du levier gauche',[plus(grip(-166),26,-4),plus(grip(-138),46,-16),plus(bar,52,-26,-62),plus(J,18,32,-6)],3,0xc4121a);
   if(OF!=1) branche('cTh','Câble de la gâchette',[plus(grip(-148),-22,-8),plus(grip(-118),0,-34),plus(bar,26,-38,-56),plus(J,4,40,-12)],-5,0xeeeeee);
   const h1=plus(J,0,-10,0), h2=onH(568).add(V(20,0,24)), h3=onH(500).add(V(16,0,26));
   cable('cE1','Faisceau avant : descendre le cadre',OF==0?[h1,h2,h3,along(560,-28,14),along(450,-27,18),along(412,-4,34),along(394,19,40),fin(PE,axE,72)]
@@ -761,6 +761,7 @@ function card(){const x=ST[cur], sp=specs(x);
   const n=Object.keys(done).filter(k=>done[k]&&k.startsWith(OF+':')).length; $('prog').style.width=100*n/ST.length+'%'; $('avance').textContent=`${n} étape(s) faite(s) sur ${ST.length}`;
   $('fait').setAttribute('aria-pressed',!!done[OF+':'+cur]); $('fait').textContent=done[OF+':'+cur]?'Étape faite ✓':'Marquer cette étape comme faite'}
 function apply(){const vis=visibleSet(), x=ST[cur]; for(const [id,g] of Object.entries(parts)){g.visible=vis.has(id); g.userData.ex0??=g.userData.ex.clone(); g.userData.ex=(mode=='guide'&&x.ex&&id==x.p)?V(...x.ex):g.userData.ex0.clone()}
+  for(const [id,g] of Object.entries(parts)) g.traverse(m=>{if(m.userData.repere) m.visible=mode=='guide'&&x.p==id&&!x.still});
   layout(); highlight(); mkHelper(); card();
   for(const k of ['all','orig','guide']) $(k).classList.toggle('on',mode==k)}
 function chips(){const c=$('chips'); c.innerHTML=''; for(const id of KIT){ if(!parts[id]||FOLLOW[id]) continue; const b=document.createElement('button'); b.textContent=parts[id].userData.name; b.setAttribute('aria-pressed',!!one[id]); b.onclick=()=>toggle(id); b.dataset.id=id; c.append(b)}}
